@@ -5,7 +5,7 @@
     "customRepos":  [
                         {
                             "name":  "wenshushu-download",
-                            "description":  "DSH skill: wenshushu-download",
+                            "description":  "文叔叔网盘 API 下载/上传技能：通过匿名分享 API 直接下载或上传文件，无需浏览器。",
                             "html_url":  "https://github.com/working20230510/wenshushu-download",
                             "language":  "Python",
                             "private":  true,
@@ -15,11 +15,12 @@
 
                                        ],
                             "updated_at":  "2026-12-07T06:44:12Z",
-                            "featured":  false
+                            "featured":  false,
+                            "lock_description":  true
                         },
                         {
                             "name":  "tencent-docs",
-                            "description":  "DSH skill: tencent-docs",
+                            "description":  "腾讯文档（docs.qq.com）云文档技能：支持在线文档、智能表格、思维导图与知识库的创建、读取与编辑。",
                             "html_url":  "https://github.com/working20230510/tencent-docs",
                             "language":  "MDX",
                             "private":  true,
@@ -29,11 +30,12 @@
 
                                        ],
                             "updated_at":  "2026-12-07T06:41:36Z",
-                            "featured":  false
+                            "featured":  false,
+                            "lock_description":  true
                         },
                         {
                             "name":  "taxi-screenshot-ledger",
-                            "description":  "DSH skill: taxi-screenshot-ledger",
+                            "description":  "打车截图批量识别与登记流水线：视觉识别网约车截图并自动生成 3 表 Excel 台账。",
                             "html_url":  "https://github.com/working20230510/taxi-screenshot-ledger",
                             "language":  "Python",
                             "private":  true,
@@ -43,11 +45,12 @@
 
                                        ],
                             "updated_at":  "2026-12-07T06:41:25Z",
-                            "featured":  false
+                            "featured":  false,
+                            "lock_description":  true
                         },
                         {
                             "name":  "jd-analysis-report",
-                            "description":  "DSH skill: jd-analysis-report",
+                            "description":  "京东店铺（祥祯福/木觉）月度与活动期数据分析报告自动生成技能（4-sheet 结构 xlsx）。",
                             "html_url":  "https://github.com/working20230510/jd-analysis-report",
                             "language":  "其他",
                             "private":  true,
@@ -57,11 +60,12 @@
 
                                        ],
                             "updated_at":  "2026-12-07T06:39:40Z",
-                            "featured":  false
+                            "featured":  false,
+                            "lock_description":  true
                         },
                         {
                             "name":  "excel-report-toolkit",
-                            "description":  "DSH skill: excel-report-toolkit",
+                            "description":  "Excel/CSV 报表处理通用工具箱：标准表头模板、京东 GBK CSV 清洗、条件色与图片缩图。",
                             "html_url":  "https://github.com/working20230510/excel-report-toolkit",
                             "language":  "其他",
                             "private":  true,
@@ -71,7 +75,8 @@
 
                                        ],
                             "updated_at":  "2026-12-07T06:39:31Z",
-                            "featured":  false
+                            "featured":  false,
+                            "lock_description":  true
                         },
                         {
                             "name":  "purchase-order-native",
@@ -89,7 +94,7 @@
                         },
                         {
                             "name":  "purchase-order-db-backup",
-                            "description":  "Private database backups for Purchase Order Manager",
+                            "description":  "采购单管理工具（Purchase Order Manager）私有数据库备份仓库。",
                             "html_url":  "https://github.com/working20230510/purchase-order-db-backup",
                             "language":  "其他",
                             "private":  true,
@@ -99,7 +104,8 @@
 
                                        ],
                             "updated_at":  "2026-12-06T06:51:44Z",
-                            "featured":  false
+                            "featured":  false,
+                            "lock_description":  true
                         },
                         {
                             "name":  "main-image-excel-tool",
@@ -187,7 +193,7 @@
                         },
                         {
                             "name":  "shangpin-ziliao-chaxun",
-                            "description":  "????????(??+??+???)",
+                            "description":  "商品资料查询工具：独立桌面端（Python），支持商品信息与图片路径检索、录入模板管理与本地 JSON 数据库。",
                             "html_url":  "https://github.com/working20230510/shangpin-ziliao-chaxun",
                             "language":  "Python",
                             "private":  true,
@@ -197,7 +203,8 @@
 
                                        ],
                             "updated_at":  "2026-12-02T07:17:03Z",
-                            "featured":  false
+                            "featured":  false,
+                            "lock_description":  true
                         },
                         {
                             "name":  "product-image-skills",
@@ -229,7 +236,7 @@
                         },
                         {
                             "name":  "main-image-tool",
-                            "description":  "?????? - Windows ???exe????????(????/????/??Logo/NSIS??)",
+                            "description":  "主图制作工具（Electron + React + TypeScript）：Windows 桌面端电商主图批量制作应用，开箱即用。",
                             "html_url":  "https://github.com/working20230510/main-image-tool",
                             "language":  "TypeScript",
                             "private":  true,
@@ -239,7 +246,8 @@
 
                                        ],
                             "updated_at":  "2026-12-02T03:46:02Z",
-                            "featured":  false
+                            "featured":  false,
+                            "lock_description":  true
                         },
                         {
                             "name":  "main-image-logo-sorter",
@@ -299,7 +307,7 @@
                         },
                         {
                             "name":  "jd-video-associate",
-                            "description":  "暂无项目简介",
+                            "description":  "京东视频关联商品技能（Node.js / CDP）：自动化操作 media.shop.jd.com，将视频与商品编码批量关联。",
                             "html_url":  "https://github.com/working20230510/jd-video-associate",
                             "language":  "JavaScript",
                             "private":  true,
@@ -309,7 +317,8 @@
 
                                        ],
                             "updated_at":  "2026-12-02T02:21:49Z",
-                            "featured":  false
+                            "featured":  false,
+                            "lock_description":  true
                         },
                         {
                             "name":  "jade-param-card-custom",
@@ -339,7 +348,8 @@
                                            "AI生图"
                                        ],
                             "updated_at":  "",
-                            "featured":  false
+                            "featured":  false,
+                            "local_only":  true
                         },
                         {
                             "name":  "wecom-antigravity-bridge",
@@ -355,11 +365,13 @@
                                            "AI助手"
                                        ],
                             "updated_at":  "",
-                            "featured":  false
+                            "featured":  false,
+                            "local_only":  true
                         }
                     ],
     "overrides":  {
                       "purchase-order-web":  {
+                                                 "description":  "采购单管理系统网页版（GitHub Pages + sql.js），纯前端本地 SQLite 持久化与导出。",
                                                  "pages_url":  "https://working20230510.github.io/purchase-order-web/",
                                                  "topics":  [
                                                                 "GitHub Pages",
@@ -367,6 +379,15 @@
                                                                 "采购管理"
                                                             ],
                                                  "featured":  true
-                                             }
+                                             },
+                      "working20230510.github.io":  {
+                                                        "description":  "GitHub 全仓库与在线网页（GitHub Pages）导航索引中心，支持公开仓库实时同步与私有仓库自动更新。",
+                                                        "pages_url":  "https://working20230510.github.io/",
+                                                        "topics":  [
+                                                                       "GitHub Pages",
+                                                                       "仓库索引"
+                                                                   ],
+                                                        "featured":  false
+                                                    }
                   }
 }
