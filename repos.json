@@ -1,393 +1,347 @@
 {
-    "username":  "working20230510",
-    "title":  "working20230510 · 仓库索引",
-    "subtitle":  "个人项目、桌面工具、效率技能与 Web 应用导航中心",
-    "customRepos":  [
-                        {
-                            "name":  "wenshushu-download",
-                            "description":  "文叔叔网盘 API 下载/上传技能：通过匿名分享 API 直接下载或上传文件，无需浏览器。",
-                            "html_url":  "https://github.com/working20230510/wenshushu-download",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-07T06:44:12Z",
-                            "featured":  false,
-                            "lock_description":  true
-                        },
-                        {
-                            "name":  "tencent-docs",
-                            "description":  "腾讯文档（docs.qq.com）云文档技能：支持在线文档、智能表格、思维导图与知识库的创建、读取与编辑。",
-                            "html_url":  "https://github.com/working20230510/tencent-docs",
-                            "language":  "MDX",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-07T06:41:36Z",
-                            "featured":  false,
-                            "lock_description":  true
-                        },
-                        {
-                            "name":  "taxi-screenshot-ledger",
-                            "description":  "打车截图批量识别与登记流水线：视觉识别网约车截图并自动生成 3 表 Excel 台账。",
-                            "html_url":  "https://github.com/working20230510/taxi-screenshot-ledger",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-07T06:41:25Z",
-                            "featured":  false,
-                            "lock_description":  true
-                        },
-                        {
-                            "name":  "jd-analysis-report",
-                            "description":  "京东店铺（祥祯福/木觉）月度与活动期数据分析报告自动生成技能（4-sheet 结构 xlsx）。",
-                            "html_url":  "https://github.com/working20230510/jd-analysis-report",
-                            "language":  "其他",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-07T06:39:40Z",
-                            "featured":  false,
-                            "lock_description":  true
-                        },
-                        {
-                            "name":  "excel-report-toolkit",
-                            "description":  "Excel/CSV 报表处理通用工具箱：标准表头模板、京东 GBK CSV 清洗、条件色与图片缩图。",
-                            "html_url":  "https://github.com/working20230510/excel-report-toolkit",
-                            "language":  "其他",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-07T06:39:31Z",
-                            "featured":  false,
-                            "lock_description":  true
-                        },
-                        {
-                            "name":  "purchase-order-native",
-                            "description":  "采购单管理工具 原生 WPF 轻量单文件版 (C# / .NET Framework / winsqlite3)",
-                            "html_url":  "https://github.com/working20230510/purchase-order-native",
-                            "language":  "C#",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-06T12:41:27Z",
-                            "featured":  false
-                        },
-                        {
-                            "name":  "purchase-order-db-backup",
-                            "description":  "采购单管理工具（Purchase Order Manager）私有数据库备份仓库。",
-                            "html_url":  "https://github.com/working20230510/purchase-order-db-backup",
-                            "language":  "其他",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-06T06:51:44Z",
-                            "featured":  false,
-                            "lock_description":  true
-                        },
-                        {
-                            "name":  "main-image-excel-tool",
-                            "description":  "电商效率全能工作台 v2.0 (Native C# + WPF): 主图批量制作(仿PS旋转裁剪/自由比例) + Excel表格合并 + 批量修改文件名 + 特殊字符替换",
-                            "html_url":  "https://github.com/working20230510/main-image-excel-tool",
-                            "language":  "C#",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-05T06:23:20Z",
-                            "featured":  true
-                        },
-                        {
-                            "name":  "jd-tm-sync",
-                            "description":  "京东-天猫商品图片视频同步与导入表生成工作流",
-                            "html_url":  "https://github.com/working20230510/jd-tm-sync",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-03T06:32:15Z",
-                            "featured":  false
-                        },
-                        {
-                            "name":  "settlement-skill",
-                            "description":  "京东自营结算知识技能包：教学文档与生成脚本",
-                            "html_url":  "https://github.com/working20230510/settlement-skill",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-03T03:07:22Z",
-                            "featured":  false
-                        },
-                        {
-                            "name":  "shop-monitor",
-                            "description":  "祥祯福店铺自动化巡检：得物巡店 + 京东自营售前考核日报，结果推送企业微信",
-                            "html_url":  "https://github.com/working20230510/shop-monitor",
-                            "language":  "JavaScript",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-03T02:32:58Z",
-                            "featured":  true
-                        },
-                        {
-                            "name":  "dsh-sheets",
-                            "description":  "dsh-sheets — Google Sheets connector plugin for DSH (credential-free)",
-                            "html_url":  "https://github.com/working20230510/dsh-sheets",
-                            "language":  "JavaScript",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-02T14:01:00Z",
-                            "featured":  false
-                        },
-                        {
-                            "name":  "file-batch-tool",
-                            "description":  "批量文件工具 v2.0 - 基于 PySide6 的现代化批量文件重命名与内容处理工具，支持拖拽添加与实时预览",
-                            "html_url":  "https://github.com/working20230510/file-batch-tool",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-02T07:46:43Z",
-                            "featured":  true
-                        },
-                        {
-                            "name":  "shangpin-ziliao-chaxun",
-                            "description":  "商品资料查询工具：独立桌面端（Python），支持商品信息与图片路径检索、录入模板管理与本地 JSON 数据库。",
-                            "html_url":  "https://github.com/working20230510/shangpin-ziliao-chaxun",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-02T07:17:03Z",
-                            "featured":  false,
-                            "lock_description":  true
-                        },
-                        {
-                            "name":  "product-image-skills",
-                            "description":  "商品图片工作流技能包：详情图与资料一致性核对 + 差异图安全修改，两个独立 WorkBuddy 技能同仓分发。",
-                            "html_url":  "https://github.com/working20230510/product-image-skills",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-02T05:54:52Z",
-                            "featured":  false
-                        },
-                        {
-                            "name":  "purchase-order-manager",
-                            "description":  "Purchase Order Manager v2.7.4 (Tkinter + SQLite + pandas)",
-                            "html_url":  "https://github.com/working20230510/purchase-order-manager",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-02T05:34:53Z",
-                            "featured":  false
-                        },
-                        {
-                            "name":  "main-image-tool",
-                            "description":  "主图制作工具（Electron + React + TypeScript）：Windows 桌面端电商主图批量制作应用，开箱即用。",
-                            "html_url":  "https://github.com/working20230510/main-image-tool",
-                            "language":  "TypeScript",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-02T03:46:02Z",
-                            "featured":  false,
-                            "lock_description":  true
-                        },
-                        {
-                            "name":  "main-image-logo-sorter",
-                            "description":  "商品主图 Logo 自动分拣与 SKU 归档技能：本地 VLM OCR + 规则判定",
-                            "html_url":  "https://github.com/working20230510/main-image-logo-sorter",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-02T03:29:18Z",
-                            "featured":  false
-                        },
-                        {
-                            "name":  "screenrecord-to-table",
-                            "description":  "录屏转数据表 - 基金持仓录屏 OCR 解析与 Excel 补录技能（私有）",
-                            "html_url":  "https://github.com/working20230510/screenrecord-to-table",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-02T02:56:35Z",
-                            "featured":  false
-                        },
-                        {
-                            "name":  "product-image-edit-skill",
-                            "description":  "商品图片修改技能：SenseNova/Agnes 双后端改文字、改数值、改货号、文生图；备份→候选→确认→替换安全流程。",
-                            "html_url":  "https://github.com/working20230510/product-image-edit-skill",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-02T02:23:34Z",
-                            "featured":  false
-                        },
-                        {
-                            "name":  "product-image-audit-skill",
-                            "description":  "商品图片与资料一致性核对技能：逐货号逐图核对详情图与Excel资料，产出8表报告（本地VLM读图/三维度比对/实物抽查/差异修卡）。",
-                            "html_url":  "https://github.com/working20230510/product-image-audit-skill",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-02T02:23:15Z",
-                            "featured":  false
-                        },
-                        {
-                            "name":  "jd-video-associate",
-                            "description":  "京东视频关联商品技能（Node.js / CDP）：自动化操作 media.shop.jd.com，将视频与商品编码批量关联。",
-                            "html_url":  "https://github.com/working20230510/jd-video-associate",
-                            "language":  "JavaScript",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-02T02:21:49Z",
-                            "featured":  false,
-                            "lock_description":  true
-                        },
-                        {
-                            "name":  "jade-param-card-custom",
-                            "description":  "翡翠/珠宝商品产品参数图批量制作技能：定制中式山水模板 + 透明图智能套框 + 商品资料 Excel 自动填参（纯 PIL，不消耗积分）",
-                            "html_url":  "https://github.com/working20230510/jade-param-card-custom",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-
-                                       ],
-                            "updated_at":  "2026-12-02T02:12:48Z",
-                            "featured":  true
-                        },
-                        {
-                            "name":  "detail-page-tool",
-                            "description":  "详情页智能制作工作台：790px 多切片 JPG 引擎，支持自定义双模型协同与 Antigravity 视觉识图生图联动输出。",
-                            "html_url":  "https://github.com/working20230510/detail-page-tool",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-                                           "电商详情页",
-                                           "Web应用",
-                                           "AI生图"
-                                       ],
-                            "updated_at":  "",
-                            "featured":  false,
-                            "local_only":  true
-                        },
-                        {
-                            "name":  "wecom-antigravity-bridge",
-                            "description":  "企业微信智能机器人 ↔ Google Antigravity 桥接服务：基于 WebSocket 长连接免公网部署，支持流式回复、多模态与会话持久化。",
-                            "html_url":  "https://github.com/working20230510/wecom-antigravity-bridge",
-                            "language":  "Python",
-                            "private":  true,
-                            "has_pages":  false,
-                            "pages_url":  "",
-                            "topics":  [
-                                           "企业微信",
-                                           "WebSocket",
-                                           "AI助手"
-                                       ],
-                            "updated_at":  "",
-                            "featured":  false,
-                            "local_only":  true
-                        }
-                    ],
-    "overrides":  {
-                      "purchase-order-web":  {
-                                                 "description":  "采购单管理系统网页版（GitHub Pages + sql.js），纯前端本地 SQLite 持久化与导出。",
-                                                 "pages_url":  "https://working20230510.github.io/purchase-order-web/",
-                                                 "topics":  [
-                                                                "GitHub Pages",
-                                                                "sql.js",
-                                                                "采购管理"
-                                                            ],
-                                                 "featured":  true
-                                             },
-                      "working20230510.github.io":  {
-                                                        "description":  "GitHub 全仓库与在线网页（GitHub Pages）导航索引中心，支持公开仓库实时同步与私有仓库自动更新。",
-                                                        "pages_url":  "https://working20230510.github.io/",
-                                                        "topics":  [
-                                                                       "GitHub Pages",
-                                                                       "仓库索引"
-                                                                   ],
-                                                        "featured":  false
-                                                    }
-                  }
+  "username": "working20230510",
+  "title": "working20230510 · 仓库索引",
+  "subtitle": "个人项目、桌面工具、效率技能与 Web 应用导航中心",
+  "customRepos": [
+    {
+      "name": "wenshushu-download",
+      "description": "文叔叔网盘 API 下载/上传技能：通过匿名分享 API 直接下载或上传文件，无需浏览器。",
+      "html_url": "https://github.com/working20230510/wenshushu-download",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-07T06:44:12Z",
+      "featured": false,
+      "lock_description": true
+    },
+    {
+      "name": "tencent-docs",
+      "description": "腾讯文档（docs.qq.com）云文档技能：支持在线文档、智能表格、思维导图与知识库的创建、读取与编辑。",
+      "html_url": "https://github.com/working20230510/tencent-docs",
+      "language": "MDX",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-07T06:41:36Z",
+      "featured": false,
+      "lock_description": true
+    },
+    {
+      "name": "taxi-screenshot-ledger",
+      "description": "打车截图批量识别与登记流水线：视觉识别网约车截图并自动生成 3 表 Excel 台账。",
+      "html_url": "https://github.com/working20230510/taxi-screenshot-ledger",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-07T06:41:25Z",
+      "featured": false,
+      "lock_description": true
+    },
+    {
+      "name": "jd-analysis-report",
+      "description": "京东店铺（祥祯福/木觉）月度与活动期数据分析报告自动生成技能（4-sheet 结构 xlsx）。",
+      "html_url": "https://github.com/working20230510/jd-analysis-report",
+      "language": "其他",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-07T06:39:40Z",
+      "featured": false,
+      "lock_description": true
+    },
+    {
+      "name": "excel-report-toolkit",
+      "description": "Excel/CSV 报表处理通用工具箱：标准表头模板、京东 GBK CSV 清洗、条件色与图片缩图。",
+      "html_url": "https://github.com/working20230510/excel-report-toolkit",
+      "language": "其他",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-07T06:39:31Z",
+      "featured": false,
+      "lock_description": true
+    },
+    {
+      "name": "purchase-order-native",
+      "description": "采购单管理工具 原生 WPF 轻量单文件版 (C# / .NET Framework / winsqlite3)",
+      "html_url": "https://github.com/working20230510/purchase-order-native",
+      "language": "C#",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-06T12:41:27Z",
+      "featured": false
+    },
+    {
+      "name": "purchase-order-db-backup",
+      "description": "采购单管理工具（Purchase Order Manager）私有数据库备份仓库。",
+      "html_url": "https://github.com/working20230510/purchase-order-db-backup",
+      "language": "其他",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-06T06:51:44Z",
+      "featured": false,
+      "lock_description": true
+    },
+    {
+      "name": "main-image-excel-tool",
+      "description": "电商效率全能工作台 v2.0 (Native C# + WPF): 主图批量制作(仿PS旋转裁剪/自由比例) + Excel表格合并 + 批量修改文件名 + 特殊字符替换",
+      "html_url": "https://github.com/working20230510/main-image-excel-tool",
+      "language": "C#",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-05T06:23:20Z",
+      "featured": true
+    },
+    {
+      "name": "jd-tm-sync",
+      "description": "京东-天猫商品图片视频同步与导入表生成工作流",
+      "html_url": "https://github.com/working20230510/jd-tm-sync",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-03T06:32:15Z",
+      "featured": false
+    },
+    {
+      "name": "settlement-skill",
+      "description": "京东自营结算知识技能包：教学文档与生成脚本",
+      "html_url": "https://github.com/working20230510/settlement-skill",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-03T03:07:22Z",
+      "featured": false
+    },
+    {
+      "name": "shop-monitor",
+      "description": "祥祯福店铺自动化巡检：得物巡店 + 京东自营售前考核日报，结果推送企业微信",
+      "html_url": "https://github.com/working20230510/shop-monitor",
+      "language": "JavaScript",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-03T02:32:58Z",
+      "featured": true
+    },
+    {
+      "name": "dsh-sheets",
+      "description": "dsh-sheets — Google Sheets connector plugin for DSH (credential-free)",
+      "html_url": "https://github.com/working20230510/dsh-sheets",
+      "language": "JavaScript",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-02T14:01:00Z",
+      "featured": false
+    },
+    {
+      "name": "file-batch-tool",
+      "description": "批量文件工具 v2.0 - 基于 PySide6 的现代化批量文件重命名与内容处理工具，支持拖拽添加与实时预览",
+      "html_url": "https://github.com/working20230510/file-batch-tool",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-02T07:46:43Z",
+      "featured": true
+    },
+    {
+      "name": "shangpin-ziliao-chaxun",
+      "description": "商品资料查询工具：独立桌面端（Python），支持商品信息与图片路径检索、录入模板管理与本地 JSON 数据库。",
+      "html_url": "https://github.com/working20230510/shangpin-ziliao-chaxun",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-02T07:17:03Z",
+      "featured": false,
+      "lock_description": true
+    },
+    {
+      "name": "product-image-skills",
+      "description": "商品图片工作流技能包：详情图与资料一致性核对 + 差异图安全修改，两个独立 WorkBuddy 技能同仓分发。",
+      "html_url": "https://github.com/working20230510/product-image-skills",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-02T05:54:52Z",
+      "featured": false
+    },
+    {
+      "name": "purchase-order-manager",
+      "description": "Purchase Order Manager v2.7.4 (Tkinter + SQLite + pandas)",
+      "html_url": "https://github.com/working20230510/purchase-order-manager",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-02T05:34:53Z",
+      "featured": false
+    },
+    {
+      "name": "main-image-tool",
+      "description": "主图制作工具（Electron + React + TypeScript）：Windows 桌面端电商主图批量制作应用，开箱即用。",
+      "html_url": "https://github.com/working20230510/main-image-tool",
+      "language": "TypeScript",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-02T03:46:02Z",
+      "featured": false,
+      "lock_description": true
+    },
+    {
+      "name": "main-image-logo-sorter",
+      "description": "商品主图 Logo 自动分拣与 SKU 归档技能：本地 VLM OCR + 规则判定",
+      "html_url": "https://github.com/working20230510/main-image-logo-sorter",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-02T03:29:18Z",
+      "featured": false
+    },
+    {
+      "name": "screenrecord-to-table",
+      "description": "录屏转数据表 - 基金持仓录屏 OCR 解析与 Excel 补录技能（私有）",
+      "html_url": "https://github.com/working20230510/screenrecord-to-table",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-02T02:56:35Z",
+      "featured": false
+    },
+    {
+      "name": "product-image-edit-skill",
+      "description": "商品图片修改技能：SenseNova/Agnes 双后端改文字、改数值、改货号、文生图；备份→候选→确认→替换安全流程。",
+      "html_url": "https://github.com/working20230510/product-image-edit-skill",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-02T02:23:34Z",
+      "featured": false
+    },
+    {
+      "name": "product-image-audit-skill",
+      "description": "商品图片与资料一致性核对技能：逐货号逐图核对详情图与Excel资料，产出8表报告（本地VLM读图/三维度比对/实物抽查/差异修卡）。",
+      "html_url": "https://github.com/working20230510/product-image-audit-skill",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-02T02:23:15Z",
+      "featured": false
+    },
+    {
+      "name": "jd-video-associate",
+      "description": "京东视频关联商品技能（Node.js / CDP）：自动化操作 media.shop.jd.com，将视频与商品编码批量关联。",
+      "html_url": "https://github.com/working20230510/jd-video-associate",
+      "language": "JavaScript",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-02T02:21:49Z",
+      "featured": false,
+      "lock_description": true
+    },
+    {
+      "name": "jade-param-card-custom",
+      "description": "翡翠/珠宝商品产品参数图批量制作技能：定制中式山水模板 + 透明图智能套框 + 商品资料 Excel 自动填参（纯 PIL，不消耗积分）",
+      "html_url": "https://github.com/working20230510/jade-param-card-custom",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-02T02:12:48Z",
+      "featured": true
+    },
+    {
+      "name": "detail-page-tool",
+      "description": "详情页智能制作工作台：790px 多切片 JPG 引擎，支持自定义双模型协同与 Antigravity 视觉识图生图联动输出。",
+      "html_url": "https://github.com/working20230510/detail-page-tool",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [
+        "电商详情页",
+        "Web应用",
+        "AI生图"
+      ],
+      "updated_at": "",
+      "featured": false,
+      "local_only": true
+    },
+    {
+      "name": "wecom-antigravity-bridge",
+      "description": "企业微信智能机器人 ↔ Google Antigravity 桥接服务：基于 WebSocket 长连接免公网部署，支持流式回复、多模态与会话持久化。",
+      "html_url": "https://github.com/working20230510/wecom-antigravity-bridge",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [
+        "企业微信",
+        "WebSocket",
+        "AI助手"
+      ],
+      "updated_at": "",
+      "featured": false,
+      "local_only": true
+    }
+  ],
+  "overrides": {
+    "purchase-order-web": {
+      "description": "采购单管理系统网页版（GitHub Pages + sql.js），纯前端本地 SQLite 持久化与导出。",
+      "pages_url": "https://working20230510.github.io/purchase-order-web/",
+      "topics": [
+        "GitHub Pages",
+        "sql.js",
+        "采购管理"
+      ],
+      "featured": true
+    },
+    "working20230510.github.io": {
+      "description": "GitHub 全仓库与在线网页（GitHub Pages）导航索引中心，支持公开仓库实时同步与私有仓库自动更新。",
+      "pages_url": "https://working20230510.github.io/",
+      "topics": [
+        "GitHub Pages",
+        "仓库索引"
+      ],
+      "featured": false
+    }
+  }
 }
