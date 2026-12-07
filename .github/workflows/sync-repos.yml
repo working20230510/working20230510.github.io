@@ -1,0 +1,116 @@
+name: Sync Private & Public Repos
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check REPO_SYNC_TOKEN secret
+        id: check_token
+        env:
+          SYNC_TOKEN: ${{ secrets.REPO_SYNC_TOKEN }}
+        run: |
+          if [ -z "$SYNC_TOKEN" ]; then
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+            echo "REPO_SYNC_TOKEN is not configured; skipping private repo sync."
+          else
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync repos.json via GitHub API
+        if: steps.check_token.outputs.has_token == 'true'
+        env:
+          SYNC_TOKEN: ${{ secrets.REPO_SYNC_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          token = os.environ["SYNC_TOKEN"]
+          req = urllib.request.Request(
+              "https://api.github.com/user/repos?per_page=100&affiliation=owner&sort=updated",
+              headers={
+                  "Authorization": f"token {token}",
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "repo-index-sync",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              gh_repos = json.loads(resp.read().decode("utf-8"))
+
+          with open("repos.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          existing_by_name = {
+              r["name"].lower(): r for r in data.get("customRepos", []) if r.get("name")
+          }
+          gh_names = set()
+          new_custom = []
+
+          for r in gh_repos:
+              name = r.get("name")
+              if not name or not r.get("private"):
+                  continue
+              gh_names.add(name.lower())
+              prev = existing_by_name.get(name.lower(), {})
+              gh_desc = (r.get("description") or "").strip()
+              # Keep existing curated description if GitHub description is empty or garbled
+              if not gh_desc or "???" in gh_desc:
+                  desc = prev.get("description") or "暂无项目简介"
+              else:
+                  desc = prev.get("description") if prev.get("lock_description") else gh_desc
+
+              pages_url = prev.get("pages_url") or ""
+              if not pages_url and r.get("has_pages"):
+                  pages_url = f"https://{data.get('username', 'working20230510')}.github.io/{name}/"
+              elif not pages_url and (r.get("homepage") or "").startswith(("http://", "https://")):
+                  pages_url = r["homepage"]
+
+              new_custom.append({
+                  "name": name,
+                  "description": desc,
+                  "html_url": r.get("html_url"),
+                  "language": r.get("language") or prev.get("language") or "其他",
+                  "private": True,
+                  "has_pages": bool(r.get("has_pages")),
+                  "pages_url": pages_url,
+                  "topics": sorted(set((r.get("topics") or []) + (prev.get("topics") or []))),
+                  "updated_at": r.get("updated_at") or "",
+                  "featured": bool(prev.get("featured", False)),
+                  **({"lock_description": True} if prev.get("lock_description") else {}),
+              })
+
+          # Preserve local-only entries not yet on GitHub
+          for key, prev in existing_by_name.items():
+              if key not in gh_names and prev.get("local_only"):
+                  new_custom.append(prev)
+
+          data["customRepos"] = new_custom
+          with open("repos.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          PY
+
+      - name: Commit and push if changed
+        if: steps.check_token.outputs.has_token == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet repos.json; then
+            git add repos.json
+            git commit -m "chore: auto-sync private repositories"
+            git push
+          else
+            echo "No changes to repos.json."
+          fi
