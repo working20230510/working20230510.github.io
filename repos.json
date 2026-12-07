@@ -1,0 +1,50 @@
+{
+  "username": "working20230510",
+  "title": "working20230510 · 仓库索引",
+  "subtitle": "个人项目、桌面工具与 Web 应用导航中心",
+  "customRepos": [
+    {
+      "name": "file-batch-tool",
+      "description": "批量文件工具 v2.0/v2.1：支持拖拽、实时预览、两阶段安全撤销、列表替换、编号拼音转换与纯文本内容处理（PySide6 / 原生 WPF 双版本）。",
+      "html_url": "https://github.com/working20230510/file-batch-tool",
+      "language": "C# / Python",
+      "private": true,
+      "topics": ["桌面工具", "WPF", "PySide6", "批量改名"],
+      "featured": true
+    },
+    {
+      "name": "main-image-excel-tool",
+      "description": "电商效率全能工作台 v2.0：原生 C# + WPF 单文件绿色工具，集成主图批量制作、Excel 表格合并、批量改名与特殊字符替换四大模块。",
+      "html_url": "https://github.com/working20230510/main-image-excel-tool",
+      "language": "C#",
+      "private": true,
+      "topics": ["电商效率", "WPF", "图像处理", "Excel"],
+      "featured": true
+    },
+    {
+      "name": "detail-page-tool",
+      "description": "详情页智能制作工作台：790px 多切片 JPG 引擎，支持自定义双模型协同与 Antigravity 视觉识图生图联动输出。",
+      "html_url": "https://github.com/working20230510/detail-page-tool",
+      "language": "Python",
+      "private": true,
+      "topics": ["电商详情页", "Web应用", "AI生图"],
+      "featured": false
+    },
+    {
+      "name": "wecom-antigravity-bridge",
+      "description": "企业微信智能机器人 ↔ Google Antigravity 桥接服务：基于 WebSocket 长连接免公网部署，支持流式回复、多模态与会话持久化。",
+      "html_url": "https://github.com/working20230510/wecom-antigravity-bridge",
+      "language": "Python",
+      "private": true,
+      "topics": ["企业微信", "WebSocket", "AI助手"],
+      "featured": false
+    }
+  ],
+  "overrides": {
+    "purchase-order-web": {
+      "pages_url": "https://working20230510.github.io/purchase-order-web/",
+      "topics": ["GitHub Pages", "sql.js", "采购管理"],
+      "featured": true
+    }
+  }
+}
