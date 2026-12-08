@@ -4,6 +4,19 @@
   "subtitle": "个人项目、桌面工具、效率技能与 Web 应用导航中心",
   "customRepos": [
     {
+      "name": "shangpin-ziliao-chaxun",
+      "description": "商品资料查询工具：独立桌面端（Python），支持商品信息与图片路径检索、录入模板管理与本地 JSON 数据库。",
+      "html_url": "https://github.com/working20230510/shangpin-ziliao-chaxun",
+      "language": "C#",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-08T06:58:35Z",
+      "featured": false,
+      "lock_description": true
+    },
+    {
       "name": "wenshushu-download",
       "description": "文叔叔网盘 API 下载/上传技能：通过匿名分享 API 直接下载或上传文件，无需浏览器。",
       "html_url": "https://github.com/working20230510/wenshushu-download",
@@ -164,19 +177,6 @@
       "topics": [],
       "updated_at": "2026-12-02T07:46:43Z",
       "featured": true
-    },
-    {
-      "name": "shangpin-ziliao-chaxun",
-      "description": "商品资料查询工具：独立桌面端（Python），支持商品信息与图片路径检索、录入模板管理与本地 JSON 数据库。",
-      "html_url": "https://github.com/working20230510/shangpin-ziliao-chaxun",
-      "language": "Python",
-      "private": true,
-      "has_pages": false,
-      "pages_url": "",
-      "topics": [],
-      "updated_at": "2026-12-02T07:17:03Z",
-      "featured": false,
-      "lock_description": true
     },
     {
       "name": "product-image-skills",
