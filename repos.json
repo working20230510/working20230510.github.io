@@ -4,6 +4,50 @@
   "subtitle": "个人项目、桌面工具、效率技能与 Web 应用导航中心",
   "customRepos": [
     {
+      "name": "antigravity-memory",
+      "description": "Antigravity 长期对话记忆与工作台归档库（自动脱敏导出）",
+      "html_url": "https://github.com/working20230510/antigravity-memory",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-12T02:19:09Z",
+      "featured": false
+    },
+    {
+      "name": "wecom-antigravity-bridge",
+      "description": "企业微信智能机器人 ↔ Google Antigravity 桥接服务（WebSocket 长连接免公网部署）",
+      "html_url": "https://github.com/working20230510/wecom-antigravity-bridge",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [
+        "AI助手",
+        "WebSocket",
+        "企业微信"
+      ],
+      "updated_at": "2026-12-12T02:18:50Z",
+      "featured": false
+    },
+    {
+      "name": "detail-page-tool",
+      "description": "详情页智能制作工作台：790px 多切片 JPG 引擎，支持双模型协同与 Antigravity 联动输出",
+      "html_url": "https://github.com/working20230510/detail-page-tool",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [
+        "AI生图",
+        "Web应用",
+        "电商详情页"
+      ],
+      "updated_at": "2026-12-12T02:18:36Z",
+      "featured": false
+    },
+    {
       "name": "shangpin-ziliao-chaxun",
       "description": "商品资料查询工具：独立桌面端（Python），支持商品信息与图片路径检索、录入模板管理与本地 JSON 数据库。",
       "html_url": "https://github.com/working20230510/shangpin-ziliao-chaxun",
@@ -287,40 +331,6 @@
       "topics": [],
       "updated_at": "2026-12-02T02:12:48Z",
       "featured": true
-    },
-    {
-      "name": "detail-page-tool",
-      "description": "详情页智能制作工作台：790px 多切片 JPG 引擎，支持自定义双模型协同与 Antigravity 视觉识图生图联动输出。",
-      "html_url": "https://github.com/working20230510/detail-page-tool",
-      "language": "Python",
-      "private": true,
-      "has_pages": false,
-      "pages_url": "",
-      "topics": [
-        "电商详情页",
-        "Web应用",
-        "AI生图"
-      ],
-      "updated_at": "",
-      "featured": false,
-      "local_only": true
-    },
-    {
-      "name": "wecom-antigravity-bridge",
-      "description": "企业微信智能机器人 ↔ Google Antigravity 桥接服务：基于 WebSocket 长连接免公网部署，支持流式回复、多模态与会话持久化。",
-      "html_url": "https://github.com/working20230510/wecom-antigravity-bridge",
-      "language": "Python",
-      "private": true,
-      "has_pages": false,
-      "pages_url": "",
-      "topics": [
-        "企业微信",
-        "WebSocket",
-        "AI助手"
-      ],
-      "updated_at": "",
-      "featured": false,
-      "local_only": true
     }
   ],
   "overrides": {
