@@ -4,6 +4,18 @@
   "subtitle": "个人项目、桌面工具、效率技能与 Web 应用导航中心",
   "customRepos": [
     {
+      "name": "dsh-memory-backup",
+      "description": "DSH (DeepSeek Harness) full memory backup - dsh memory/sessions/attachments/skills/plugins/configs, auto-synced daily",
+      "html_url": "https://github.com/working20230510/dsh-memory-backup",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-14T08:05:23Z",
+      "featured": false
+    },
+    {
       "name": "antigravity-memory",
       "description": "Antigravity 长期对话记忆与工作台归档库（自动脱敏导出）",
       "html_url": "https://github.com/working20230510/antigravity-memory",
