@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="唤醒长屏转文字">
+  <meta name="theme-color" content="#0f172a">
+  <title>唤醒长屏转文字服务</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Cpath d='M64 26v34m-22-18a32 32 0 1 0 44 0' fill='none' stroke='%2338bdf8' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success-bg: #dcfce7;
+      --success-fg: #166534;
+      --warn-bg: #fef3c7;
+      --warn-fg: #92400e;
+      --stop-bg: #f1f5f9;
+      --stop-fg: #334155;
+      --danger-fg: #b91c1c;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: env(safe-area-inset-top) 16px max(28px, env(safe-area-inset-bottom));
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding-top: 18px;
+    }
+
+    header {
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgb(15 23 42 / 0.05);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--stop-bg);
+      color: var(--stop-fg);
+    }
+
+    .badge::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .badge.is-available {
+      background: var(--success-bg);
+      color: var(--success-fg);
+    }
+
+    .badge.is-starting {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button,
+    .link-btn {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      font-weight: 600;
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.08s ease;
+    }
+
+    @media (pointer: coarse) {
+      button,
+      .link-btn,
+      input {
+        min-height: 52px;
+      }
+    }
+
+    button:active,
+    .link-btn:active {
+      transform: scale(0.99);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .link-upload {
+      background: var(--accent);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .link-upload:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #bfdbfe;
+      flex: 1 1 140px;
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--muted);
+      border-color: var(--border);
+      flex: 1 1 140px;
+    }
+
+    .btn-small {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-height: 22px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+    }
+
+    progress {
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border: 0 solid;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: clip;
+    }
+
+    progress::-webkit-progress-bar {
+      background: transparent;
+    }
+
+    progress::-webkit-progress-value {
+      background: var(--accent);
+      border-radius: 999px;
+      transition: inline-size 0.3s ease;
+    }
+
+    progress::-moz-progress-bar {
+      background: var(--accent);
+      border-radius: 999px;
+      transition: inline-size 0.3s ease;
+    }
+
+    .status-msg {
+      margin: 10px 0 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .status-msg.is-error {
+      color: var(--danger-fg);
+      font-weight: 600;
+    }
+
+    .status-msg.is-ok {
+      color: var(--success-fg);
+      font-weight: 600;
+    }
+
+    details summary {
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 0;
+      list-style-position: inside;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    input[type="password"],
+    input[type="text"] {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      color: var(--text);
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      width: 100%;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .hint a {
+      color: var(--accent);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>滚动长屏转文字 · 控制台</h1>
+      <p class="subtitle">一键唤醒 GitHub Codespace，并快速进入视频上传识别页面</p>
+    </header>
+
+    <section class="card" aria-labelledby="control-title">
+      <div class="status-row">
+        <span id="control-title" style="font-weight:700; font-size:1.05rem;">云端实例状态</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="state-badge" class="badge">未查询</span>
+          <button type="button" id="refresh-btn" class="btn-ghost btn-small">刷新</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="wake-btn" class="btn-primary">一键唤醒云端容器</button>
+
+        <a
+          id="upload-link"
+          class="link-btn link-upload"
+          href="https://improved-sniffle-jj9gxr659pqr2j75x-8000.app.github.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+        >打开视频上传页面 (8000 端口)</a>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="auto-open" checked>
+          <span>唤醒就绪后自动跳转进入上传页面</span>
+        </label>
+
+        <div class="btn-row">
+          <a
+            class="link-btn btn-secondary"
+            href="https://improved-sniffle-jj9gxr659pqr2j75x.github.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+          >打开网页版 VS Code</a>
+          <button type="button" id="stop-btn" class="btn-ghost">休眠停止（省额度）</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap" id="progress-wrap" hidden>
+        <progress id="wake-progress" max="100" value="0" aria-label="唤醒进度"></progress>
+      </div>
+      <p id="status-msg" class="status-msg" role="status" aria-live="polite">
+        若容器处于休眠状态，请先点击「一键唤醒云端容器」，等待约 20~30 秒后即可进入上传页。
+      </p>
+    </section>
+
+    <section class="card">
+      <details id="token-details">
+        <summary>GitHub Token 配置（仅保存在当前设备浏览器）</summary>
+        <form id="token-form">
+          <div class="field">
+            <label for="token-input">GitHub Classic Token（需勾选 <code>codespace</code> 权限）</label>
+            <input
+              type="password"
+              id="token-input"
+              name="token"
+              placeholder="ghp_..."
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+            >
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-secondary">保存 Token</button>
+            <button type="button" id="clear-token-btn" class="btn-ghost">清除本地 Token</button>
+          </div>
+          <p class="hint" style="margin-top:10px;">
+            Token 仅存储在您手机/电脑浏览器的 <code>localStorage</code> 中，直接请求 GitHub 官方 API。
+            如需重新生成：
+            <a href="https://github.com/settings/tokens/new?scopes=codespace&amp;description=scrollunroll-wake" target="_blank" rel="noopener noreferrer">点此创建 codespace Token</a>
+          </p>
+        </form>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const CODESPACE_NAME = 'improved-sniffle-jj9gxr659pqr2j75x';
+    const UPLOAD_URL = 'https://improved-sniffle-jj9gxr659pqr2j75x-8000.app.github.dev';
+    const API_BASE = `https://api.github.com/user/codespaces/${CODESPACE_NAME}`;
+    const STORAGE_KEY = 'scrollunroll_gh_token';
+
+    const stateBadge = document.getElementById('state-badge');
+    const refreshBtn = document.getElementById('refresh-btn');
+    const wakeBtn = document.getElementById('wake-btn');
+    const stopBtn = document.getElementById('stop-btn');
+    const autoOpenChk = document.getElementById('auto-open');
+    const progressWrap = document.getElementById('progress-wrap');
+    const wakeProgress = document.getElementById('wake-progress');
+    const statusMsg = document.getElementById('status-msg');
+    const tokenDetails = document.getElementById('token-details');
+    const tokenForm = document.getElementById('token-form');
+    const tokenInput = document.getElementById('token-input');
+    const clearTokenBtn = document.getElementById('clear-token-btn');
+
+    let isWorking = false;
+
+    function getToken() {
+      return (localStorage.getItem(STORAGE_KEY) || '').trim();
+    }
+
+    function setMessage(text, kind) {
+      statusMsg.textContent = text;
+      statusMsg.className = 'status-msg' + (kind ? ` ${kind}` : '');
+    }
+
+    function setProgress(pct, show) {
+      progressWrap.hidden = !show;
+      if (show) {
+        wakeProgress.value = Math.max(0, Math.min(100, pct));
+      }
+    }
+
+    function updateBadge(state) {
+      stateBadge.className = 'badge';
+      if (state === 'Available') {
+        stateBadge.textContent = '运行中 (Available)';
+        stateBadge.classList.add('is-available');
+      } else if (state === 'Shutdown') {
+        stateBadge.textContent = '已休眠 (Shutdown)';
+      } else if (state === 'Starting' || state === 'Rebuilding' || state === 'Queued') {
+        stateBadge.textContent = `启动中 (${state})`;
+        stateBadge.classList.add('is-starting');
+      } else if (state) {
+        stateBadge.textContent = state;
+      } else {
+        stateBadge.textContent = '未查询';
+      }
+    }
+
+    async function ghFetch(pathSuffix, method = 'GET') {
+      const token = getToken();
+      if (!token) {
+        tokenDetails.open = true;
+        throw new Error('请先在下方配置带 codespace 权限的 GitHub Token');
+      }
+      const res = await fetch(`${API_BASE}${pathSuffix}`, {
+        method,
+        headers: {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${token}`,
+          'X-GitHub-Api-Version': '2022-11-28'
+        }
+      });
+      if (!res.ok) {
+        let detail = `HTTP ${res.status}`;
+        try {
+          const errJson = await res.json();
+          if (errJson && errJson.message) detail = `${detail}: ${errJson.message}`;
+        } catch (_) {}
+        throw new Error(detail);
+      }
+      return res.json();
+    }
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    async function refreshStatus() {
+      if (!getToken()) {
+        updateBadge('');
+        tokenDetails.open = true;
+        setMessage('请先展开下方「GitHub Token 配置」保存 Token 后使用。', '');
+        return null;
+      }
+      try {
+        refreshBtn.disabled = true;
+        const data = await ghFetch('');
+        updateBadge(data.state);
+        if (data.state === 'Available') {
+          setMessage('云端容器正在运行中，可以直接点击蓝色按钮打开视频上传页面。', 'is-ok');
+        } else if (data.state === 'Shutdown') {
+          setMessage('容器当前处于休眠状态，点击「一键唤醒云端容器」即可启动。', '');
+        } else {
+          setMessage(`容器当前状态：${data.state}`, '');
+        }
+        return data.state;
+      } catch (err) {
+        updateBadge('查询失败');
+        setMessage(`状态查询失败：${err.message}`, 'is-error');
+        return null;
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    }
+
+    async function wakeCodespace() {
+      if (isWorking) return;
+      isWorking = true;
+      wakeBtn.disabled = true;
+      stopBtn.disabled = true;
+      refreshBtn.disabled = true;
+
+      try {
+        setProgress(10, true);
+        setMessage('正在检查云端容器当前状态...', '');
+        let info = await ghFetch('');
+        updateBadge(info.state);
+
+        if (info.state !== 'Available') {
+          if (info.state === 'Shutdown') {
+            setProgress(25, true);
+            setMessage('正在发送开机唤醒指令，请稍候...', '');
+            await ghFetch('/start', 'POST');
+          }
+
+          let attempts = 0;
+          const maxAttempts = 45;
+          while (attempts < maxAttempts) {
+            attempts += 1;
+            await sleep(2500);
+            info = await ghFetch('');
+            updateBadge(info.state);
+            const pct = Math.min(85, 25 + Math.round((attempts / 16) * 60));
+            setProgress(pct, true);
+            setMessage(`正在唤醒容器 (${info.state})，已等待 ${Math.round(attempts * 2.5)} 秒...`, '');
+            if (info.state === 'Available') {
+              break;
+            }
+          }
+
+          if (info.state !== 'Available') {
+            throw new Error('等待超时，请点击「刷新」查看容器状态或打开网页版 VS Code');
+          }
+
+          // 等待 postStartCommand 拉起 uvicorn 8000 端口服务
+          setProgress(92, true);
+          setMessage('容器已开机，正在等待 8000 端口服务自启就绪 (约 5 秒)...', '');
+          await sleep(5000);
+        }
+
+        setProgress(100, true);
+        setMessage('云端服务已就绪！点击上方蓝色按钮即可进入视频上传页面。', 'is-ok');
+
+        if (autoOpenChk.checked) {
+          setMessage('云端服务已就绪，正在跳转至视频上传页面...', 'is-ok');
+          window.location.assign(UPLOAD_URL);
+        }
+      } catch (err) {
+        setProgress(0, false);
+        setMessage(`唤醒失败：${err.message}`, 'is-error');
+      } finally {
+        isWorking = false;
+        wakeBtn.disabled = false;
+        stopBtn.disabled = false;
+        refreshBtn.disabled = false;
+      }
+    }
+
+    async function stopCodespace() {
+      if (isWorking) return;
+      isWorking = true;
+      wakeBtn.disabled = true;
+      stopBtn.disabled = true;
+      refreshBtn.disabled = true;
+
+      try {
+        setMessage('正在发送休眠停止指令...', '');
+        const data = await ghFetch('/stop', 'POST');
+        updateBadge(data.state || 'ShuttingDown');
+        setProgress(0, false);
+        setMessage('已触发休眠停止，正在释放计算资源以节省额度。', '');
+      } catch (err) {
+        setMessage(`停止失败：${err.message}`, 'is-error');
+      } finally {
+        isWorking = false;
+        wakeBtn.disabled = false;
+        stopBtn.disabled = false;
+        refreshBtn.disabled = false;
+      }
+    }
+
+    tokenForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = tokenInput.value.trim();
+      if (!val) {
+        setMessage('请输入有效的 GitHub Token。', 'is-error');
+        tokenInput.focus();
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, val);
+      tokenInput.value = '';
+      tokenDetails.open = false;
+      setMessage('Token 已保存到当前浏览器本地存储，正在查询容器状态...', 'is-ok');
+      refreshStatus();
+    });
+
+    clearTokenBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      tokenInput.value = '';
+      updateBadge('');
+      setProgress(0, false);
+      tokenDetails.open = true;
+      setMessage('已清除本地保存的 Token。', '');
+    });
+
+    refreshBtn.addEventListener('click', refreshStatus);
+    wakeBtn.addEventListener('click', wakeCodespace);
+    stopBtn.addEventListener('click', stopCodespace);
+
+    // 初始化
+    if (getToken()) {
+      tokenDetails.open = false;
+      refreshStatus();
+    } else {
+      tokenDetails.open = true;
+    }
+  </script>
+</body>
+</html>
