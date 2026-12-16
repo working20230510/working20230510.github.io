@@ -2,35 +2,53 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="唤醒长屏转文字">
-  <meta name="theme-color" content="#0f172a">
-  <title>唤醒长屏转文字服务</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Cpath d='M64 26v34m-22-18a32 32 0 1 0 44 0' fill='none' stroke='%2338bdf8' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f8f9ff">
+  <title>滚动长屏转文字 · 控制台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%232563eb'/%3E%3Cpath d='M64 28v32m-22-16a32 32 0 1 0 44 0' fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --primary: #0f172a;
-      --primary-hover: #1e293b;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --success-bg: #dcfce7;
-      --success-fg: #166534;
+      color-scheme: light;
+      --surface: #f8f9ff;
+      --surface-card: #ffffff;
+      --surface-low: #eff4ff;
+      --surface-high: #dce9ff;
+      --text: #0b1c30;
+      --text-muted: #434655;
+      --text-subtle: #64748b;
+      --border: #c3c6d7;
+      --border-soft: rgba(195, 198, 215, 0.55);
+      --primary: #2563eb;
+      --primary-hover: #004ac6;
+      --primary-soft: #dbe1ff;
+      --primary-soft-fg: #003ea8;
+      --secondary: #006c49;
+      --secondary-soft: rgba(108, 248, 187, 0.42);
+      --secondary-soft-hover: rgba(108, 248, 187, 0.62);
+      --secondary-border: rgba(0, 108, 73, 0.22);
+      --secondary-fg: #005236;
       --warn-bg: #fef3c7;
       --warn-fg: #92400e;
-      --stop-bg: #f1f5f9;
-      --stop-fg: #334155;
-      --danger-fg: #b91c1c;
-      --radius: 16px;
+      --error-bg: #ffdad6;
+      --error-fg: #ba1a1a;
+      --radius-card: 18px;
+      --radius-btn: 12px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.04);
+      --target-size: 44px;
     }
 
-    * {
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 46px;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -38,78 +56,209 @@
       display: none !important;
     }
 
+    html {
+      scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background:
+        radial-gradient(900px 380px at 50% -80px, rgba(37, 99, 235, 0.08), transparent 70%),
+        var(--surface);
       color: var(--text);
       line-height: 1.5;
-      padding: env(safe-area-inset-top) 16px max(28px, env(safe-area-inset-bottom));
+      overflow-wrap: break-word;
+      accent-color: var(--primary);
     }
 
-    .container {
-      max-width: 600px;
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Glass App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .topbar-inner {
+      max-width: 660px;
       margin: 0 auto;
-      padding-top: 18px;
-    }
-
-    header {
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: 1.45rem;
-      margin: 0 0 6px;
-      letter-spacing: -0.01em;
-    }
-
-    .subtitle {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid #e2e8f0;
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgb(15 23 42 / 0.05);
-    }
-
-    .status-row {
+      padding: 12px max(16px, env(safe-area-inset-right, 16px)) 12px max(16px, env(safe-area-inset-left, 16px));
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
     }
 
-    .badge {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb 0%, #004ac6 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      text-wrap: balance;
+      color: var(--text);
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      line-height: 1.35;
+    }
+
+    .topbar-status {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      background: var(--stop-bg);
-      color: var(--stop-fg);
+      flex-wrap: wrap;
     }
 
-    .badge::before {
-      content: "";
-      width: 9px;
-      height: 9px;
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      flex: 1 0 auto;
+      padding: 20px max(16px, env(safe-area-inset-right, 16px)) 16px max(16px, env(safe-area-inset-left, 16px));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-top: 26px;
+        gap: 18px;
+      }
+      .card {
+        padding: 24px;
+      }
+    }
+
+    /* Card Header Metadata Strip */
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(195, 198, 215, 0.42);
+    }
+
+    .card-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-title-group svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .port-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-low);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .port-chip-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: currentColor;
+      background: var(--primary);
+    }
+
+    /* Live Status Pill Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface-low);
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-subtle);
+      flex-shrink: 0;
     }
 
     .badge.is-available {
-      background: var(--success-bg);
-      color: var(--success-fg);
+      background: var(--secondary-soft);
+      color: var(--secondary-fg);
+    }
+
+    .badge.is-available .badge-dot {
+      background: var(--secondary);
+      animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
 
     .badge.is-starting {
@@ -117,6 +266,34 @@
       color: var(--warn-fg);
     }
 
+    .badge.is-starting .badge-dot {
+      background: #d97706;
+      animation: pulse-dot 1.2s ease-in-out infinite;
+    }
+
+    .badge.is-error {
+      background: var(--error-bg);
+      color: var(--error-fg);
+    }
+
+    .badge.is-error .badge-dot {
+      background: var(--error-fg);
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.22); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .is-spinning {
+      animation: spin 0.75s linear infinite;
+    }
+
+    /* Buttons & Interactive Controls */
     .actions {
       display: flex;
       flex-direction: column;
@@ -124,115 +301,216 @@
     }
 
     .btn-row {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .btn-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     button,
     .link-btn {
       font: inherit;
-      font-size: max(1rem, 1em);
+      font-size: 0.96rem;
       font-weight: 600;
-      min-height: 50px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      border: 1.5px solid transparent;
+      min-height: var(--target-size);
+      padding: 11px 16px;
+      border-radius: var(--radius-btn);
+      border: 1px solid transparent;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       text-decoration: none;
-      transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.08s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease, box-shadow 0.16s ease;
     }
 
-    @media (pointer: coarse) {
-      button,
-      .link-btn,
-      input {
-        min-height: 52px;
-      }
-    }
-
-    button:active,
+    button:active:not(:disabled),
     .link-btn:active {
-      transform: scale(0.99);
+      transform: scale(0.985);
     }
 
     button:disabled {
-      opacity: 0.55;
+      opacity: 0.56;
       cursor: not-allowed;
     }
 
     .btn-primary {
+      width: 100%;
+      min-height: 50px;
       background: var(--primary);
       color: #ffffff;
-      width: 100%;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.24);
     }
 
     .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
     }
 
     .link-upload {
-      background: var(--accent);
-      color: #ffffff;
       width: 100%;
+      min-height: 50px;
+      background: var(--secondary-soft);
+      color: var(--secondary-fg);
+      border-color: var(--secondary-border);
     }
 
     .link-upload:hover {
-      background: #1d4ed8;
+      background: var(--secondary-soft-hover);
     }
 
     .btn-secondary {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: #bfdbfe;
-      flex: 1 1 140px;
-    }
-
-    .btn-ghost {
-      background: #ffffff;
-      color: var(--muted);
+      background: var(--surface-card);
+      color: var(--text-muted);
       border-color: var(--border);
-      flex: 1 1 140px;
     }
 
-    .btn-small {
-      min-height: 40px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-low);
+      color: var(--text);
+      border-color: #94a3b8;
     }
 
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 4px;
-      font-size: 0.95rem;
+    .btn-soft-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-soft-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-refresh {
+      min-height: 36px;
+      min-width: 36px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+      background: var(--surface-low);
+      color: var(--text-muted);
+      border-color: rgba(195, 198, 215, 0.6);
+    }
+
+    .btn-refresh:hover:not(:disabled) {
+      background: var(--surface-high);
       color: var(--text);
     }
 
-    .checkbox-row input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
-      min-height: 22px;
-      accent-color: var(--accent);
+    /* Inset Switch Preference Strip */
+    .switch-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(239, 244, 255, 0.72);
+      border: 1px solid rgba(195, 198, 215, 0.45);
+      cursor: pointer;
+      min-height: var(--target-size);
+      user-select: none;
+    }
+
+    .switch-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .switch-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .switch-input {
+      position: absolute;
+      opacity: 0;
+      width: 44px;
+      height: 24px;
+      margin: 0;
       cursor: pointer;
     }
 
+    .switch-track {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--border);
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .switch-knob {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.24);
+      transform: translateX(0);
+      transition: transform 0.2s ease;
+    }
+
+    .switch-input:checked + .switch-track {
+      background: var(--primary);
+    }
+
+    .switch-input:checked + .switch-track .switch-knob {
+      transform: translateX(20px);
+    }
+
+    .switch-input:focus-visible + .switch-track {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Progress & Status Readout */
     .progress-wrap {
-      margin-top: 14px;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .progress-title {
+      color: var(--text-subtle);
+    }
+
+    .progress-pct {
+      color: var(--primary);
+    }
+
+    .progress-pct.is-ok {
+      color: var(--secondary);
     }
 
     progress {
       appearance: none;
       width: 100%;
-      height: 10px;
-      border: 0 solid;
+      height: 7px;
+      border: 0;
       border-radius: 999px;
-      background: #e2e8f0;
-      overflow: clip;
+      background: var(--surface-high);
+      overflow: hidden;
     }
 
     progress::-webkit-progress-bar {
@@ -240,102 +518,342 @@
     }
 
     progress::-webkit-progress-value {
-      background: var(--accent);
+      background: var(--primary);
       border-radius: 999px;
-      transition: inline-size 0.3s ease;
+      transition: width 0.35s ease, background-color 0.25s ease;
+    }
+
+    progress.is-ok::-webkit-progress-value {
+      background: var(--secondary);
     }
 
     progress::-moz-progress-bar {
-      background: var(--accent);
+      background: var(--primary);
       border-radius: 999px;
-      transition: inline-size 0.3s ease;
+    }
+
+    progress.is-ok::-moz-progress-bar {
+      background: var(--secondary);
+    }
+
+    .status-banner {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-low);
+      border: 1px solid rgba(195, 198, 215, 0.38);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .status-banner.is-ok {
+      background: rgba(108, 248, 187, 0.24);
+      border-color: var(--secondary-border);
+    }
+
+    .status-banner.is-error {
+      background: var(--error-bg);
+      border-color: rgba(186, 26, 26, 0.24);
+    }
+
+    .status-banner svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+
+    .status-banner.is-ok svg {
+      color: var(--secondary);
+    }
+
+    .status-banner.is-error svg {
+      color: var(--error-fg);
     }
 
     .status-msg {
-      margin: 10px 0 0;
-      font-size: 0.93rem;
-      color: var(--muted);
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      text-wrap: pretty;
     }
 
-    .status-msg.is-error {
-      color: var(--danger-fg);
+    .status-banner.is-ok .status-msg {
+      color: var(--secondary-fg);
       font-weight: 600;
     }
 
-    .status-msg.is-ok {
-      color: var(--success-fg);
+    .status-banner.is-error .status-msg {
+      color: var(--error-fg);
       font-weight: 600;
     }
 
-    details summary {
-      font-weight: 600;
-      font-size: 1rem;
+    /* Accordion Token Settings Card */
+    .card-accordion {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    details.token-details > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
       cursor: pointer;
-      padding: 4px 0;
-      list-style-position: inside;
+      min-height: 56px;
+      user-select: none;
+      transition: background-color 0.16s ease;
+    }
+
+    @media (min-width: 640px) {
+      details.token-details > summary {
+        padding: 18px 24px;
+      }
+    }
+
+    details.token-details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.token-details > summary:hover {
+      background: rgba(239, 244, 255, 0.55);
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .summary-left svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .summary-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pill-muted {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-low);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .chevron {
+      color: var(--text-subtle);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    details.token-details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .token-body {
+      padding: 16px 20px 20px;
+      border-top: 1px solid rgba(195, 198, 215, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .token-body {
+        padding: 18px 24px 24px;
+      }
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin: 12px 0;
+      gap: 7px;
     }
 
-    label {
-      font-size: 0.92rem;
+    .field label {
+      font-size: 0.88rem;
       font-weight: 600;
+      color: var(--text);
+    }
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
     }
 
     input[type="password"],
     input[type="text"] {
       font: inherit;
-      font-size: max(1rem, 1em);
+      font-size: max(1rem, 0.95rem);
       color: var(--text);
       background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      min-height: var(--target-size);
+      padding: 10px 46px 10px 14px;
       width: 100%;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    input[type="password"]::placeholder,
+    input[type="text"]::placeholder {
+      color: #94a3b8;
+    }
+
+    input[type="password"]:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .toggle-vis-btn {
+      position: absolute;
+      right: 4px;
+      min-width: 38px;
+      min-height: 38px;
+      padding: 6px;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-subtle);
+      border: 0;
+    }
+
+    .toggle-vis-btn:hover {
+      background: var(--surface-low);
+      color: var(--text);
+    }
+
+    .hint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .hint {
-      font-size: 0.85rem;
-      color: var(--muted);
       margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+
+    .hint a,
+    code {
+      overflow-wrap: anywhere;
     }
 
     .hint a {
-      color: var(--accent);
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .hint a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82em;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: var(--surface-low);
+      color: var(--primary-hover);
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 660px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px max(16px, env(safe-area-inset-right, 16px)) max(26px, env(safe-area-inset-bottom, 26px)) max(16px, env(safe-area-inset-left, 16px));
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      text-wrap: pretty;
     }
 
     button:focus-visible,
     a:focus-visible,
     input:focus-visible,
     summary:focus-visible {
-      outline: 3px solid var(--accent);
+      outline: 3px solid var(--primary);
       outline-offset: 2px;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <h1>滚动长屏转文字 · 控制台</h1>
-      <p class="subtitle">一键唤醒 GitHub Codespace，并快速进入视频上传识别页面</p>
-    </header>
-
-    <section class="card" aria-labelledby="control-title">
-      <div class="status-row">
-        <span id="control-title" style="font-weight:700; font-size:1.05rem;">云端实例状态</span>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span id="state-badge" class="badge">未查询</span>
-          <button type="button" id="refresh-btn" class="btn-ghost btn-small">刷新</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v8"/>
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>滚动长屏转文字 · 控制台</h1>
+          <p>GitHub Codespace 一键唤醒与上传入口</p>
         </div>
       </div>
 
+      <div class="topbar-status">
+        <span id="state-badge" class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span id="state-text">未查询</span>
+        </span>
+        <button type="button" id="refresh-btn" class="btn-refresh" aria-label="刷新云端实例状态">
+          <svg id="refresh-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+            <path d="M21 3v5h-5"/>
+          </svg>
+          <span>刷新</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="control-title">
+      <div class="card-head">
+        <div class="card-title-group">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="8" rx="2"/>
+            <rect x="2" y="13" width="20" height="8" rx="2"/>
+            <path d="M6 7h.01M6 17h.01"/>
+          </svg>
+          <span id="control-title">云端实例控制中心</span>
+        </div>
+        <span class="port-chip tabular-nums">
+          <span class="port-chip-dot" aria-hidden="true"></span>
+          Port 8000
+        </span>
+      </div>
+
       <div class="actions">
-        <button type="button" id="wake-btn" class="btn-primary">一键唤醒云端容器</button>
+        <button type="button" id="wake-btn" class="btn-primary">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span>一键唤醒云端容器</span>
+        </button>
 
         <a
           id="upload-link"
@@ -343,11 +861,24 @@
           href="https://improved-sniffle-jj9gxr659pqr2j75x-8000.app.github.dev"
           target="_blank"
           rel="noopener noreferrer"
-        >打开视频上传页面 (8000 端口)</a>
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <path d="M12 18v-6"/>
+            <path d="m9 15 3-3 3 3"/>
+          </svg>
+          <span>打开视频上传页面 (8000 端口)</span>
+        </a>
 
-        <label class="checkbox-row">
-          <input type="checkbox" id="auto-open" checked>
-          <span>唤醒就绪后自动跳转进入上传页面</span>
+        <label class="switch-strip" for="auto-open">
+          <span class="switch-label">唤醒就绪后自动跳转进入上传页面</span>
+          <span class="switch-wrap">
+            <input type="checkbox" id="auto-open" class="switch-input" role="switch" checked>
+            <span class="switch-track" aria-hidden="true">
+              <span class="switch-knob"></span>
+            </span>
+          </span>
         </label>
 
         <div class="btn-row">
@@ -356,49 +887,108 @@
             href="https://improved-sniffle-jj9gxr659pqr2j75x.github.dev"
             target="_blank"
             rel="noopener noreferrer"
-          >打开网页版 VS Code</a>
-          <button type="button" id="stop-btn" class="btn-ghost">休眠停止（省额度）</button>
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+            <span>打开网页版 VS Code</span>
+          </a>
+
+          <button type="button" id="stop-btn" class="btn-secondary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="10" y1="15" x2="10" y2="9"/>
+              <line x1="14" y1="15" x2="14" y2="9"/>
+            </svg>
+            <span>休眠停止（省额度）</span>
+          </button>
         </div>
       </div>
 
       <div class="progress-wrap" id="progress-wrap" hidden>
+        <div class="progress-meta">
+          <span class="progress-title" id="progress-stage">容器启动进度</span>
+          <span class="progress-pct tabular-nums" id="progress-pct">0%</span>
+        </div>
         <progress id="wake-progress" max="100" value="0" aria-label="唤醒进度"></progress>
       </div>
-      <p id="status-msg" class="status-msg" role="status" aria-live="polite">
-        若容器处于休眠状态，请先点击「一键唤醒云端容器」，等待约 20~30 秒后即可进入上传页。
-      </p>
+
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <p id="status-msg" class="status-msg">
+          若容器处于休眠状态，请先点击「一键唤醒云端容器」，等待约 20~30 秒后即可进入上传页。
+        </p>
+      </div>
     </section>
 
-    <section class="card">
-      <details id="token-details">
-        <summary>GitHub Token 配置（仅保存在当前设备浏览器）</summary>
-        <form id="token-form">
+    <section class="card card-accordion" aria-label="GitHub Token 配置">
+      <details id="token-details" class="token-details">
+        <summary>
+          <span class="summary-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+            </svg>
+            <span class="summary-title">GitHub Token 配置</span>
+            <span class="pill-muted">仅存当前设备</span>
+          </span>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </summary>
+
+        <form id="token-form" class="token-body">
           <div class="field">
             <label for="token-input">GitHub Classic Token（需勾选 <code>codespace</code> 权限）</label>
-            <input
-              type="password"
-              id="token-input"
-              name="token"
-              placeholder="ghp_..."
-              autocomplete="off"
-              autocorrect="off"
-              autocapitalize="none"
-              spellcheck="false"
-            >
+            <div class="input-group">
+              <input
+                type="password"
+                id="token-input"
+                name="token"
+                placeholder="ghp_..."
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+              <button
+                type="button"
+                id="toggle-token-vis"
+                class="toggle-vis-btn"
+                aria-label="显示或隐藏 Token"
+                title="显示/隐藏"
+              >
+                <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
           </div>
+
           <div class="btn-row">
-            <button type="submit" class="btn-secondary">保存 Token</button>
-            <button type="button" id="clear-token-btn" class="btn-ghost">清除本地 Token</button>
+            <button type="submit" class="btn-soft-primary">保存 Token</button>
+            <button type="button" id="clear-token-btn" class="btn-secondary">清除本地 Token</button>
           </div>
-          <p class="hint" style="margin-top:10px;">
-            Token 仅存储在您手机/电脑浏览器的 <code>localStorage</code> 中，直接请求 GitHub 官方 API。
-            如需重新生成：
-            <a href="https://github.com/settings/tokens/new?scopes=codespace&amp;description=scrollunroll-wake" target="_blank" rel="noopener noreferrer">点此创建 codespace Token</a>
-          </p>
+
+          <div class="hint-row">
+            <p class="hint">
+              Token 仅存储在浏览器 <code>localStorage</code> 中，直连 GitHub 官方 API。
+              <a href="https://github.com/settings/tokens/new?scopes=codespace&amp;description=scrollunroll-wake" target="_blank" rel="noopener noreferrer">点此创建 codespace Token</a>
+            </p>
+          </div>
         </form>
       </details>
     </section>
   </main>
+
+  <footer class="footer">
+    浏览器直连 GitHub API · 仅本地存储 · 支持 Safari「添加到主屏幕」
+  </footer>
 
   <script>
     const CODESPACE_NAME = 'improved-sniffle-jj9gxr659pqr2j75x';
@@ -407,16 +997,22 @@
     const STORAGE_KEY = 'scrollunroll_gh_token';
 
     const stateBadge = document.getElementById('state-badge');
+    const stateText = document.getElementById('state-text');
     const refreshBtn = document.getElementById('refresh-btn');
+    const refreshIcon = document.getElementById('refresh-icon');
     const wakeBtn = document.getElementById('wake-btn');
     const stopBtn = document.getElementById('stop-btn');
     const autoOpenChk = document.getElementById('auto-open');
     const progressWrap = document.getElementById('progress-wrap');
     const wakeProgress = document.getElementById('wake-progress');
+    const progressPct = document.getElementById('progress-pct');
+    const progressStage = document.getElementById('progress-stage');
+    const statusBanner = document.getElementById('status-banner');
     const statusMsg = document.getElementById('status-msg');
     const tokenDetails = document.getElementById('token-details');
     const tokenForm = document.getElementById('token-form');
     const tokenInput = document.getElementById('token-input');
+    const toggleTokenVisBtn = document.getElementById('toggle-token-vis');
     const clearTokenBtn = document.getElementById('clear-token-btn');
 
     let isWorking = false;
@@ -427,30 +1023,41 @@
 
     function setMessage(text, kind) {
       statusMsg.textContent = text;
-      statusMsg.className = 'status-msg' + (kind ? ` ${kind}` : '');
+      statusBanner.className = 'status-banner' + (kind ? ` ${kind}` : '');
     }
 
-    function setProgress(pct, show) {
+    function setProgress(pct, show, stageLabel) {
       progressWrap.hidden = !show;
       if (show) {
-        wakeProgress.value = Math.max(0, Math.min(100, pct));
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        wakeProgress.value = clamped;
+        progressPct.textContent = `${clamped}%`;
+        const isDone = clamped >= 100;
+        wakeProgress.classList.toggle('is-ok', isDone);
+        progressPct.classList.toggle('is-ok', isDone);
+        if (stageLabel) {
+          progressStage.textContent = stageLabel;
+        }
       }
     }
 
     function updateBadge(state) {
       stateBadge.className = 'badge';
       if (state === 'Available') {
-        stateBadge.textContent = '运行中 (Available)';
+        stateText.textContent = '运行中 (Available)';
         stateBadge.classList.add('is-available');
       } else if (state === 'Shutdown') {
-        stateBadge.textContent = '已休眠 (Shutdown)';
+        stateText.textContent = '已休眠 (Shutdown)';
       } else if (state === 'Starting' || state === 'Rebuilding' || state === 'Queued') {
-        stateBadge.textContent = `启动中 (${state})`;
+        stateText.textContent = `启动中 (${state})`;
         stateBadge.classList.add('is-starting');
+      } else if (state === '查询失败') {
+        stateText.textContent = '查询失败';
+        stateBadge.classList.add('is-error');
       } else if (state) {
-        stateBadge.textContent = state;
+        stateText.textContent = state;
       } else {
-        stateBadge.textContent = '未查询';
+        stateText.textContent = '未查询';
       }
     }
 
@@ -492,10 +1099,11 @@
       }
       try {
         refreshBtn.disabled = true;
+        refreshIcon.classList.add('is-spinning');
         const data = await ghFetch('');
         updateBadge(data.state);
         if (data.state === 'Available') {
-          setMessage('云端容器正在运行中，可以直接点击蓝色按钮打开视频上传页面。', 'is-ok');
+          setMessage('云端容器正在运行中，可以直接点击绿色按钮打开视频上传页面。', 'is-ok');
         } else if (data.state === 'Shutdown') {
           setMessage('容器当前处于休眠状态，点击「一键唤醒云端容器」即可启动。', '');
         } else {
@@ -508,6 +1116,7 @@
         return null;
       } finally {
         refreshBtn.disabled = false;
+        refreshIcon.classList.remove('is-spinning');
       }
     }
 
@@ -519,14 +1128,14 @@
       refreshBtn.disabled = true;
 
       try {
-        setProgress(10, true);
+        setProgress(10, true, '检查实例状态');
         setMessage('正在检查云端容器当前状态...', '');
         let info = await ghFetch('');
         updateBadge(info.state);
 
         if (info.state !== 'Available') {
           if (info.state === 'Shutdown') {
-            setProgress(25, true);
+            setProgress(25, true, '发送唤醒指令');
             setMessage('正在发送开机唤醒指令，请稍候...', '');
             await ghFetch('/start', 'POST');
           }
@@ -539,7 +1148,7 @@
             info = await ghFetch('');
             updateBadge(info.state);
             const pct = Math.min(85, 25 + Math.round((attempts / 16) * 60));
-            setProgress(pct, true);
+            setProgress(pct, true, `容器唤醒中 (${info.state})`);
             setMessage(`正在唤醒容器 (${info.state})，已等待 ${Math.round(attempts * 2.5)} 秒...`, '');
             if (info.state === 'Available') {
               break;
@@ -551,13 +1160,13 @@
           }
 
           // 等待 postStartCommand 拉起 uvicorn 8000 端口服务
-          setProgress(92, true);
+          setProgress(92, true, '启动 8000 端口服务');
           setMessage('容器已开机，正在等待 8000 端口服务自启就绪 (约 5 秒)...', '');
           await sleep(5000);
         }
 
-        setProgress(100, true);
-        setMessage('云端服务已就绪！点击上方蓝色按钮即可进入视频上传页面。', 'is-ok');
+        setProgress(100, true, '服务已就绪');
+        setMessage('云端服务已就绪！点击上方绿色按钮即可进入视频上传页面。', 'is-ok');
 
         if (autoOpenChk.checked) {
           setMessage('云端服务已就绪，正在跳转至视频上传页面...', 'is-ok');
@@ -597,6 +1206,12 @@
       }
     }
 
+    toggleTokenVisBtn.addEventListener('click', () => {
+      const show = tokenInput.type === 'password';
+      tokenInput.type = show ? 'text' : 'password';
+      toggleTokenVisBtn.setAttribute('aria-pressed', String(show));
+    });
+
     tokenForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const val = tokenInput.value.trim();
@@ -607,6 +1222,7 @@
       }
       localStorage.setItem(STORAGE_KEY, val);
       tokenInput.value = '';
+      tokenInput.type = 'password';
       tokenDetails.open = false;
       setMessage('Token 已保存到当前浏览器本地存储，正在查询容器状态...', 'is-ok');
       refreshStatus();
