@@ -5,14 +5,23 @@
   "customRepos": [
     {
       "name": "pop-data-ego",
-      "description": "京东POP双店（祥祯福/木觉）运营数据采集 - ego-browser版（替代Edge CDP链路）",
+      "description": "京东三店（祥祯福 POP / 木觉 POP / 祥祯福自营）每日运营数据采集 — ego-browser 进程级真并行版（替代 Edge CDP 链路）",
       "html_url": "https://github.com/working20230510/pop-data-ego",
-      "language": "Python",
+      "language": "JavaScript",
       "private": true,
       "has_pages": false,
       "pages_url": "",
-      "topics": [],
-      "updated_at": "2026-12-19T02:48:28Z",
+      "topics": [
+        "automation",
+        "data-collection",
+        "ecommerce",
+        "ego-browser",
+        "jd",
+        "nodejs",
+        "python",
+        "workbuddy"
+      ],
+      "updated_at": "2026-12-19T08:34:07Z",
       "featured": false
     },
     {
