@@ -4,6 +4,18 @@
   "subtitle": "个人项目、桌面工具、效率技能与 Web 应用导航中心",
   "customRepos": [
     {
+      "name": "pop-data-ego",
+      "description": "京东POP双店（祥祯福/木觉）运营数据采集 - ego-browser版（替代Edge CDP链路）",
+      "html_url": "https://github.com/working20230510/pop-data-ego",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-19T02:48:28Z",
+      "featured": false
+    },
+    {
       "name": "dsh-memory-backup",
       "description": "DSH (DeepSeek Harness) full memory backup - dsh memory/sessions/attachments/skills/plugins/configs, auto-synced daily",
       "html_url": "https://github.com/working20230510/dsh-memory-backup",
