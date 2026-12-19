@@ -597,3 +597,137 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Sync Modal */
+.sync-modal {
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  max-width: 440px;
+  width: calc(100% - 32px);
+  margin: auto;
+}
+
+.sync-modal::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.modal-close {
+  border: none;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.modal-close:hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+}
+
+.modal-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.modal-desc code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.modal-field input {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.modal-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.modal-status {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  background: var(--bg-subtle);
+  color: var(--text);
+  border: 1px solid var(--border);
+  word-break: break-word;
+}
+
+.modal-status.ok {
+  border-color: var(--public-text);
+  background: var(--public-bg);
+  color: var(--public-text);
+}
+
+.modal-status.err {
+  border-color: var(--private-text);
+  background: var(--private-bg);
+  color: var(--private-text);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-footer-link {
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.modal-footer-link a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.modal-footer-link a:hover {
+  text-decoration: underline;
+}

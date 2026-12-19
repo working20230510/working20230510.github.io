@@ -1,6 +1,7 @@
 const CACHE_KEY = "repo_index_github_cache_v1";
 const CACHE_TTL_MS = 10 * 60 * 1000;
 const THEME_KEY = "repo_index_theme";
+const PAT_KEY = "repo_index_actions_pat";
 
 const LANG_COLORS = {
   JavaScript: "#f1e05a",
@@ -42,6 +43,13 @@ const els = {
   emptyState: document.getElementById("empty-state"),
   resetFiltersBtn: document.getElementById("reset-filters-btn"),
   refreshBtn: document.getElementById("refresh-btn"),
+  syncPrivateBtn: document.getElementById("sync-private-btn"),
+  syncModal: document.getElementById("sync-modal"),
+  syncModalClose: document.getElementById("sync-modal-close"),
+  syncPatInput: document.getElementById("sync-pat-input"),
+  syncModalStatus: document.getElementById("sync-modal-status"),
+  syncTriggerBtn: document.getElementById("sync-trigger-btn"),
+  syncClearPatBtn: document.getElementById("sync-clear-pat-btn"),
   themeToggle: document.getElementById("theme-toggle"),
   iconSun: document.getElementById("theme-icon-sun"),
   iconMoon: document.getElementById("theme-icon-moon")
@@ -434,10 +442,114 @@ function bindEvents() {
 
   els.refreshBtn.addEventListener("click", () => loadData(true));
 
+  els.syncPrivateBtn.addEventListener("click", () => {
+    const savedPat = localStorage.getItem(PAT_KEY) || "";
+    els.syncPatInput.value = savedPat;
+    els.syncModalStatus.className = "modal-status hidden";
+    els.syncModalStatus.textContent = "";
+    els.syncModal.showModal();
+  });
+
+  els.syncModalClose.addEventListener("click", () => els.syncModal.close());
+  els.syncModal.addEventListener("click", (e) => {
+    if (e.target === els.syncModal) els.syncModal.close();
+  });
+
+  els.syncClearPatBtn.addEventListener("click", () => {
+    localStorage.removeItem(PAT_KEY);
+    els.syncPatInput.value = "";
+    setSyncModalStatus("已清除当前浏览器中保存的 Token。", "ok");
+  });
+
+  els.syncTriggerBtn.addEventListener("click", triggerPrivateRepoSync);
+
   els.themeToggle.addEventListener("click", () => {
     const current = document.documentElement.getAttribute("data-theme") || "light";
     applyTheme(current === "dark" ? "light" : "dark");
   });
+}
+
+function setSyncModalStatus(msg, type = "") {
+  els.syncModalStatus.textContent = msg;
+  els.syncModalStatus.className = `modal-status ${type}`.trim();
+}
+
+async function triggerPrivateRepoSync() {
+  const token = els.syncPatInput.value.trim();
+  if (!token) {
+    setSyncModalStatus("请先填入具有 repo / workflow 权限的 GitHub Token。", "err");
+    return;
+  }
+
+  localStorage.setItem(PAT_KEY, token);
+  const owner = state.username || "working20230510";
+  const repo = `${owner}.github.io`;
+  const headers = {
+    Authorization: `token ${token}`,
+    Accept: "application/vnd.github+json",
+    "Content-Type": "application/json"
+  };
+
+  els.syncTriggerBtn.disabled = true;
+  els.syncTriggerBtn.textContent = "触发中...";
+  setSyncModalStatus("正在触发 GitHub Actions 同步工作流...");
+
+  try {
+    const startedAt = Date.now();
+    const dispRes = await fetch(
+      `https://api.github.com/repos/${owner}/${repo}/actions/workflows/sync-repos.yml/dispatches`,
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ ref: "main" })
+      }
+    );
+
+    if (!dispRes.ok) {
+      throw new Error(`触发失败 (HTTP ${dispRes.status})，请检查 Token 权限是否包含 workflow`);
+    }
+
+    setSyncModalStatus("已触发工作流，正在等待 GitHub Actions 完成同步...");
+
+    let completed = false;
+    for (let i = 0; i < 20; i += 1) {
+      await new Promise((r) => setTimeout(r, 3500));
+      const runsRes = await fetch(
+        `https://api.github.com/repos/${owner}/${repo}/actions/workflows/sync-repos.yml/runs?per_page=1`,
+        { headers }
+      );
+      if (!runsRes.ok) continue;
+      const runsJson = await runsRes.json();
+      const latest = (runsJson.workflow_runs || [])[0];
+      if (!latest) continue;
+
+      const runCreated = new Date(latest.created_at).getTime();
+      if (runCreated + 15000 < startedAt) continue;
+
+      if (latest.status === "completed") {
+        if (latest.conclusion === "success") {
+          completed = true;
+          break;
+        }
+        throw new Error(`工作流执行结束但未成功: ${latest.conclusion}`);
+      }
+      setSyncModalStatus(`GitHub Actions 运行中（${latest.status}）...`);
+    }
+
+    if (completed) {
+      setSyncModalStatus("私有仓库同步完成！正在等待 Pages 更新并刷新列表...", "ok");
+      await new Promise((r) => setTimeout(r, 3500));
+      await loadData(true);
+      setSyncModalStatus("已同步并刷新最新仓库清单！", "ok");
+    } else {
+      setSyncModalStatus("工作流仍在后台运行，请稍后点击右上角“刷新”查看最新结果。", "ok");
+    }
+  } catch (err) {
+    setSyncModalStatus(err.message || "触发同步失败", "err");
+  } finally {
+    els.syncTriggerBtn.disabled = false;
+    els.syncTriggerBtn.textContent = "立即触发同步";
+  }
 }
 
 initTheme();
