@@ -872,7 +872,7 @@
         </a>
 
         <label class="switch-strip" for="auto-open">
-          <span class="switch-label">唤醒就绪后自动跳转进入上传页面</span>
+          <span class="switch-label">唤醒就绪后在新窗口打开上传页面</span>
           <span class="switch-wrap">
             <input type="checkbox" id="auto-open" class="switch-input" role="switch" checked>
             <span class="switch-track" aria-hidden="true">
@@ -1169,8 +1169,12 @@
         setMessage('云端服务已就绪！点击上方绿色按钮即可进入视频上传页面。', 'is-ok');
 
         if (autoOpenChk.checked) {
-          setMessage('云端服务已就绪，正在跳转至视频上传页面...', 'is-ok');
-          window.location.assign(UPLOAD_URL);
+          const win = window.open(UPLOAD_URL, '_blank', 'noopener,noreferrer');
+          if (win) {
+            setMessage('云端服务已就绪，已在新窗口打开视频上传页面。', 'is-ok');
+          } else {
+            setMessage('云端服务已就绪！浏览器拦截了自动弹窗，请点击上方「打开视频上传页面」在新窗口打开。', 'is-ok');
+          }
         }
       } catch (err) {
         setProgress(0, false);
