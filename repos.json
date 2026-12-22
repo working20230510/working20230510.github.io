@@ -4,6 +4,32 @@
   "subtitle": "个人项目、桌面工具、效率技能与 Web 应用导航中心",
   "customRepos": [
     {
+      "name": "jd-analysis-report",
+      "description": "京东店铺（祥祯福/木觉）月度与活动期数据分析报告自动生成技能（4-sheet 结构 xlsx）。",
+      "html_url": "https://github.com/working20230510/jd-analysis-report",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-22T09:36:38Z",
+      "featured": false,
+      "lock_description": true
+    },
+    {
+      "name": "excel-report-toolkit",
+      "description": "Excel/CSV 报表处理通用工具箱：标准表头模板、京东 GBK CSV 清洗、条件色与图片缩图。",
+      "html_url": "https://github.com/working20230510/excel-report-toolkit",
+      "language": "Python",
+      "private": true,
+      "has_pages": false,
+      "pages_url": "",
+      "topics": [],
+      "updated_at": "2026-12-22T09:36:25Z",
+      "featured": false,
+      "lock_description": true
+    },
+    {
       "name": "pop-data-ego",
       "description": "京东三店（祥祯福 POP / 木觉 POP / 祥祯福自营）每日运营数据采集 — ego-browser 进程级真并行版（替代 Edge CDP 链路）",
       "html_url": "https://github.com/working20230510/pop-data-ego",
@@ -129,32 +155,6 @@
       "pages_url": "",
       "topics": [],
       "updated_at": "2026-12-07T06:41:25Z",
-      "featured": false,
-      "lock_description": true
-    },
-    {
-      "name": "jd-analysis-report",
-      "description": "京东店铺（祥祯福/木觉）月度与活动期数据分析报告自动生成技能（4-sheet 结构 xlsx）。",
-      "html_url": "https://github.com/working20230510/jd-analysis-report",
-      "language": "其他",
-      "private": true,
-      "has_pages": false,
-      "pages_url": "",
-      "topics": [],
-      "updated_at": "2026-12-07T06:39:40Z",
-      "featured": false,
-      "lock_description": true
-    },
-    {
-      "name": "excel-report-toolkit",
-      "description": "Excel/CSV 报表处理通用工具箱：标准表头模板、京东 GBK CSV 清洗、条件色与图片缩图。",
-      "html_url": "https://github.com/working20230510/excel-report-toolkit",
-      "language": "其他",
-      "private": true,
-      "has_pages": false,
-      "pages_url": "",
-      "topics": [],
-      "updated_at": "2026-12-07T06:39:31Z",
       "featured": false,
       "lock_description": true
     },
