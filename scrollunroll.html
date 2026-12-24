@@ -12,31 +12,38 @@
   <style>
     :root {
       color-scheme: light;
-      --surface: #f8f9ff;
+      --surface: #f1f5f9;
       --surface-card: #ffffff;
-      --surface-low: #eff4ff;
-      --surface-high: #dce9ff;
-      --text: #0b1c30;
-      --text-muted: #434655;
-      --text-subtle: #64748b;
-      --border: #c3c6d7;
-      --border-soft: rgba(195, 198, 215, 0.55);
+      --surface-panel: #f8fafc;
+      --surface-low: #eef2ff;
+      --surface-high: #e0e7ff;
+      --text: #0f172a;
+      --text-muted: #334155;
+      --text-subtle: #475569;
+      --border: #cbd5e1;
+      --border-soft: rgba(15, 23, 42, 0.08);
       --primary: #2563eb;
-      --primary-hover: #004ac6;
-      --primary-soft: #dbe1ff;
-      --primary-soft-fg: #003ea8;
-      --secondary: #006c49;
-      --secondary-soft: rgba(108, 248, 187, 0.42);
-      --secondary-soft-hover: rgba(108, 248, 187, 0.62);
-      --secondary-border: rgba(0, 108, 73, 0.22);
-      --secondary-fg: #005236;
-      --warn-bg: #fef3c7;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --primary-soft-fg: #1e40af;
+      --secondary: #059669;
+      --secondary-hover: #047857;
+      --secondary-soft: rgba(16, 185, 129, 0.14);
+      --secondary-soft-hover: rgba(16, 185, 129, 0.22);
+      --secondary-border: rgba(5, 150, 105, 0.34);
+      --secondary-fg: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: rgba(217, 119, 6, 0.42);
       --warn-fg: #92400e;
-      --error-bg: #ffdad6;
-      --error-fg: #ba1a1a;
-      --radius-card: 18px;
+      --warn-bg-hover: #fef3c7;
+      --error-bg: #fef2f2;
+      --error-fg: #b91c1c;
+      --radius-card: 20px;
+      --radius-panel: 14px;
       --radius-btn: 12px;
-      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.04);
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -6px rgba(15, 23, 42, 0.07);
+      --shadow-btn-primary: 0 1px 2px rgba(37, 99, 235, 0.18), 0 4px 12px -2px rgba(37, 99, 235, 0.28);
+      --shadow-btn-success: 0 1px 2px rgba(5, 150, 105, 0.18), 0 4px 12px -2px rgba(5, 150, 105, 0.26);
       --target-size: 44px;
     }
 
@@ -293,11 +300,51 @@
       animation: spin 0.75s linear infinite;
     }
 
-    /* Buttons & Interactive Controls */
+    /* Buttons & Grouped Interactive Panels */
     .actions {
       display: flex;
       flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-group {
+      background: var(--surface-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-panel);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
       gap: 12px;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 0 2px;
+    }
+
+    .group-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .group-label svg {
+      color: var(--text-subtle);
+      flex-shrink: 0;
+    }
+
+    .group-meta {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-subtle);
     }
 
     .btn-row {
@@ -306,18 +353,25 @@
       gap: 10px;
     }
 
-    @media (min-width: 480px) {
+    @media (min-width: 520px) {
       .btn-row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     button,
+    .link-btn,
+    summary,
+    .switch-strip {
+      touch-action: manipulation;
+    }
+
+    button,
     .link-btn {
       font: inherit;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
-      min-height: var(--target-size);
+      min-height: 48px;
       padding: 11px 16px;
       border-radius: var(--radius-btn);
       border: 1px solid transparent;
@@ -325,14 +379,50 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       text-decoration: none;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease, box-shadow 0.16s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
-    button:active:not(:disabled),
-    .link-btn:active {
-      transform: scale(0.985);
+    .btn-action {
+      justify-content: flex-start;
+      padding: 12px 14px;
+      min-height: 58px;
+      text-align: left;
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.06);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .btn-title {
+      font-size: 0.93rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: inherit;
+    }
+
+    .btn-sub {
+      font-size: 0.74rem;
+      font-weight: 500;
+      line-height: 1.25;
+      opacity: 0.82;
     }
 
     button:disabled {
@@ -340,41 +430,130 @@
       cursor: not-allowed;
     }
 
+    /* Default (Shutdown / Unknown): Wake is primary blue, Upload is outlined green */
     .btn-primary {
       width: 100%;
-      min-height: 50px;
       background: var(--primary);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.24);
+      box-shadow: var(--shadow-btn-primary);
+    }
+
+    .btn-primary .btn-icon {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
     }
 
     .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-stop {
+      width: 100%;
+      background: #ffffff;
+      color: var(--text-subtle);
+      border-color: var(--border);
+    }
+
+    .btn-stop .btn-icon {
+      background: #f1f5f9;
+      color: var(--text-subtle);
+    }
+
+    .btn-stop:hover:not(:disabled) {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-fg);
+    }
+
+    .btn-stop:hover:not(:disabled) .btn-icon {
+      background: rgba(217, 119, 6, 0.16);
+      color: var(--warn-fg);
     }
 
     .link-upload {
       width: 100%;
-      min-height: 50px;
-      background: var(--secondary-soft);
+      background: #ffffff;
       color: var(--secondary-fg);
       border-color: var(--secondary-border);
     }
 
+    .link-upload .btn-icon {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
     .link-upload:hover {
-      background: var(--secondary-soft-hover);
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
     }
 
     .btn-secondary {
-      background: var(--surface-card);
+      background: #ffffff;
       color: var(--text-muted);
       border-color: var(--border);
     }
 
+    .btn-secondary .btn-icon {
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
     .btn-secondary:hover:not(:disabled) {
-      background: var(--surface-low);
+      background: #f8fafc;
       color: var(--text);
       border-color: #94a3b8;
+    }
+
+    /* Dynamic State Highlight: When Container is Available */
+    .card[data-state="available"] #wake-btn {
+      background: #ffffff;
+      color: var(--text-subtle);
+      border-color: var(--border);
+      box-shadow: none;
+    }
+
+    .card[data-state="available"] #wake-btn .btn-icon {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .card[data-state="available"] #wake-btn:hover:not(:disabled) {
+      background: #f8fafc;
+      color: var(--text);
+      border-color: #94a3b8;
+    }
+
+    .card[data-state="available"] #stop-btn {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      border-color: var(--warn-border);
+    }
+
+    .card[data-state="available"] #stop-btn .btn-icon {
+      background: rgba(217, 119, 6, 0.16);
+      color: #b45309;
+    }
+
+    .card[data-state="available"] #stop-btn:hover:not(:disabled) {
+      background: var(--warn-bg-hover);
+      border-color: #d97706;
+    }
+
+    .card[data-state="available"] #upload-link {
+      background: var(--secondary);
+      color: #ffffff;
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-btn-success);
+    }
+
+    .card[data-state="available"] #upload-link .btn-icon {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .card[data-state="available"] #upload-link:hover {
+      background: var(--secondary-hover);
+      border-color: var(--secondary-hover);
     }
 
     .btn-soft-primary {
@@ -392,35 +571,34 @@
       padding: 6px 12px;
       font-size: 0.82rem;
       border-radius: 10px;
-      background: var(--surface-low);
+      background: var(--surface-panel);
       color: var(--text-muted);
-      border-color: rgba(195, 198, 215, 0.6);
+      border-color: var(--border);
     }
 
     .btn-refresh:hover:not(:disabled) {
-      background: var(--surface-high);
+      background: var(--surface-low);
       color: var(--text);
+      border-color: #94a3b8;
     }
 
-    /* Inset Switch Preference Strip */
+    /* Inset Switch Preference Strip (inside Power Control group) */
     .switch-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(239, 244, 255, 0.72);
-      border: 1px solid rgba(195, 198, 215, 0.45);
+      padding: 10px 4px 2px;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
       cursor: pointer;
       min-height: var(--target-size);
       user-select: none;
     }
 
     .switch-label {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 500;
-      color: var(--text);
+      color: var(--text-muted);
       line-height: 1.4;
     }
 
@@ -796,6 +974,17 @@
       outline: 3px solid var(--primary);
       outline-offset: 2px;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -831,7 +1020,7 @@
   </header>
 
   <main class="container">
-    <section class="card" aria-labelledby="control-title">
+    <section id="control-card" class="card" data-state="unknown" aria-labelledby="control-title">
       <div class="card-head">
         <div class="card-title-group">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -848,61 +1037,113 @@
       </div>
 
       <div class="actions">
-        <button type="button" id="wake-btn" class="btn-primary">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-          </svg>
-          <span>一键唤醒云端容器</span>
-        </button>
-
-        <a
-          id="upload-link"
-          class="link-btn link-upload"
-          href="https://screenrecord-cloud-97wxp6v9wjg9377px-8000.app.github.dev"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <path d="M12 18v-6"/>
-            <path d="m9 15 3-3 3 3"/>
-          </svg>
-          <span>打开视频上传页面 (8000 端口)</span>
-        </a>
-
-        <label class="switch-strip" for="auto-open">
-          <span class="switch-label">唤醒就绪后在新窗口打开上传页面</span>
-          <span class="switch-wrap">
-            <input type="checkbox" id="auto-open" class="switch-input" role="switch" checked>
-            <span class="switch-track" aria-hidden="true">
-              <span class="switch-knob"></span>
+        <!-- 分组 1：容器电源控制（唤醒 + 休眠 + 自动打开开关） -->
+        <div class="control-group" role="group" aria-labelledby="group-power-title">
+          <div class="group-head">
+            <span id="group-power-title" class="group-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v8"/>
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+              </svg>
+              容器电源控制
             </span>
-          </span>
-        </label>
+            <span class="group-meta">空闲 30 分钟自动休眠</span>
+          </div>
 
-        <div class="btn-row">
-          <a
-            class="link-btn btn-secondary"
-            href="https://screenrecord-cloud-97wxp6v9wjg9377px.github.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="16 18 22 12 16 6"/>
-              <polyline points="8 6 2 12 8 18"/>
-            </svg>
-            <span>打开网页版 VS Code</span>
-          </a>
+          <div class="btn-row">
+            <button type="button" id="wake-btn" class="btn-primary btn-action">
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </span>
+              <span class="btn-copy">
+                <span id="wake-title" class="btn-title">一键唤醒云端容器</span>
+                <span id="wake-sub" class="btn-sub">约 20~30 秒启动就绪</span>
+              </span>
+            </button>
 
-          <button type="button" id="stop-btn" class="btn-secondary">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="10" y1="15" x2="10" y2="9"/>
-              <line x1="14" y1="15" x2="14" y2="9"/>
-            </svg>
-            <span>休眠停止（省额度）</span>
-          </button>
+            <button type="button" id="stop-btn" class="btn-stop btn-action">
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="10" y1="15" x2="10" y2="9"/>
+                  <line x1="14" y1="15" x2="14" y2="9"/>
+                </svg>
+              </span>
+              <span class="btn-copy">
+                <span class="btn-title">休眠停止（省额度）</span>
+                <span class="btn-sub">用完可立即释放算力</span>
+              </span>
+            </button>
+          </div>
+
+          <label class="switch-strip" for="auto-open">
+            <span class="switch-label">唤醒就绪后在新窗口打开上传页面</span>
+            <span class="switch-wrap">
+              <input type="checkbox" id="auto-open" class="switch-input" role="switch" checked>
+              <span class="switch-track" aria-hidden="true">
+                <span class="switch-knob"></span>
+              </span>
+            </span>
+          </label>
+        </div>
+
+        <!-- 分组 2：云端访问入口（上传页面 + 网页版 VS Code） -->
+        <div class="control-group" role="group" aria-labelledby="group-entry-title">
+          <div class="group-head">
+            <span id="group-entry-title" class="group-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+              云端访问入口
+            </span>
+            <span class="group-meta">均在新窗口打开</span>
+          </div>
+
+          <div class="btn-row">
+            <a
+              id="upload-link"
+              class="link-btn link-upload btn-action"
+              href="https://screenrecord-cloud-97wxp6v9wjg9377px-8000.app.github.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <path d="M12 18v-6"/>
+                  <path d="m9 15 3-3 3 3"/>
+                </svg>
+              </span>
+              <span class="btn-copy">
+                <span class="btn-title">打开视频上传页面</span>
+                <span class="btn-sub">8000 端口 · 录屏转文字/表格</span>
+              </span>
+            </a>
+
+            <a
+              id="vscode-link"
+              class="link-btn btn-secondary btn-action"
+              href="https://screenrecord-cloud-97wxp6v9wjg9377px.github.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/>
+                  <polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </span>
+              <span class="btn-copy">
+                <span class="btn-title">打开网页版 VS Code</span>
+                <span class="btn-sub">管理文件与端口可见性</span>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -996,6 +1237,9 @@
     const API_BASE = `https://api.github.com/user/codespaces/${CODESPACE_NAME}`;
     const STORAGE_KEY = 'scrollunroll_gh_token';
 
+    const controlCard = document.getElementById('control-card');
+    const wakeTitle = document.getElementById('wake-title');
+    const wakeSub = document.getElementById('wake-sub');
     const stateBadge = document.getElementById('state-badge');
     const stateText = document.getElementById('state-text');
     const refreshBtn = document.getElementById('refresh-btn');
@@ -1046,18 +1290,36 @@
       if (state === 'Available') {
         stateText.textContent = '运行中 (Available)';
         stateBadge.classList.add('is-available');
+        controlCard.dataset.state = 'available';
+        wakeTitle.textContent = '容器已运行';
+        wakeSub.textContent = '点击可重新检测服务状态';
       } else if (state === 'Shutdown') {
         stateText.textContent = '已休眠 (Shutdown)';
+        controlCard.dataset.state = 'shutdown';
+        wakeTitle.textContent = '一键唤醒云端容器';
+        wakeSub.textContent = '约 20~30 秒启动就绪';
       } else if (state === 'Starting' || state === 'Rebuilding' || state === 'Queued') {
         stateText.textContent = `启动中 (${state})`;
         stateBadge.classList.add('is-starting');
+        controlCard.dataset.state = 'starting';
+        wakeTitle.textContent = '正在唤醒容器';
+        wakeSub.textContent = `当前状态：${state}`;
       } else if (state === '查询失败') {
         stateText.textContent = '查询失败';
         stateBadge.classList.add('is-error');
+        controlCard.dataset.state = 'error';
+        wakeTitle.textContent = '一键唤醒云端容器';
+        wakeSub.textContent = '约 20~30 秒启动就绪';
       } else if (state) {
         stateText.textContent = state;
+        controlCard.dataset.state = 'unknown';
+        wakeTitle.textContent = '一键唤醒云端容器';
+        wakeSub.textContent = '约 20~30 秒启动就绪';
       } else {
         stateText.textContent = '未查询';
+        controlCard.dataset.state = 'unknown';
+        wakeTitle.textContent = '一键唤醒云端容器';
+        wakeSub.textContent = '约 20~30 秒启动就绪';
       }
     }
 
